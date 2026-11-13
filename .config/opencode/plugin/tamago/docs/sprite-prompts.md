@@ -584,30 +584,33 @@ Old axolotl, chibi, sitting upright, faded dusty rose skin with soft gradients, 
 
 ### 13. robot — robot
 
-- [ ] adult  - [ ] hatchling  - [ ] young  - [ ] elder
+- [x] adult  - [x] hatchling  - [x] young  - [x] elder
+
+Tirages : `docs/sprites/robot/SOURCES.md`. Le hatchling, le young et l'elder
+sont des éditions de l'adult.
 
 **adult**
 
 ```
-Boxy metal robot, rounded square head, a single antenna, segmented arms, chibi, front view, full body, thick dark outline, solid flat colour areas, no shading, big round black eyes set wide apart
+Adult robot, tall and sturdy, smaller head on a big body, broad armored shoulder plates, dark gunmetal steel with soft gradients, detailed panels and rivets, one antenna with a teal bulb, teal chest core, two identical round black eyes with white highlights, front view, full body, thick dark outline
 ```
 
-**hatchling**
+**hatchling** (édition de l'adult)
 
 ```
-Boxy metal robot as a bare chassis, no arms, no antenna, unpainted metal, chibi, front view, full body, thick dark outline, solid flat colour areas, no shading, big round black eyes set wide apart
+Make this robot a baby: extremely chibi, a huge round light steel head with a short antenna and teal bulb, two big round black glass eyes set in dark metal sockets with a white glint, tiny stubby body with teal chest light, filling the frame.
 ```
 
-**young**
+**young** (édition de l'adult)
 
 ```
-Boxy metal robot half assembled, both arms attached, still no antenna, unpainted panels, chibi, front view, full body, thick dark outline, solid flat colour areas, no shading, big round black eyes set wide apart
+Make this robot a young robot: medium round head with two big round black eyes with white highlights, compact rounded body, small shoulder pads, short limbs, same gunmetal steel, teal core and antenna bulb, filling the frame.
 ```
 
-**elder**
+**elder** (édition de l'adult)
 
 ```
-Boxy metal robot worn out, rusted pitted plating, a bent antenna, a dented head, chibi, front view, full body, thick dark outline, solid flat colour areas, no shading, big round black eyes set wide apart
+Make this robot elderly: a white bushy moustache-like vent grille under the eyes, rust spots on the shoulders, a walking cane in one hand, dim flickering teal core, keep the same body shape, steel colors and two round black eyes.
 ```
 
 ### 14. ghost — fantôme
