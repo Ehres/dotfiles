@@ -1,0 +1,47 @@
+// OpenCode Quota server settings, converted on 2026-11-23 from:
+//   /Users/maxime.grebauval/.config/opencode/opencode-quota/quota-toast.jsonc
+// The old file was left in place; OpenCode Quota no longer reads it.
+// Only the settings you chose there are here; a missing key uses its default.
+// Every setting and its default: https://github.com/slkiser/opencode-quota/blob/main/docs/readme/configuration.md
+{
+  "version": 6,
+  "sidebar": {
+    "show": true,
+    "sessionTokens": false
+  },
+  "toast": {
+    "show": false,
+    "sessionTokens": false
+  },
+  "words": {
+    "percent": "used",
+    "sessionTokens": "tree"
+  },
+  "providers": {
+    "off": [
+      "anthropic",
+      "copilot",
+      "anthropic-api",
+      "openrouter",
+      "cursor",
+      "commandcode",
+      "alibaba-coding-plan",
+      "alibaba-token-plan",
+      "google-gemini-cli",
+      "google-agy",
+      "zai",
+      "zhipu",
+      "minimax-coding-plan",
+      "minimax-china-coding-plan",
+      "kimi-code-plan-global",
+      "kimi-code-plan-cn",
+      "deepseek",
+      "xai",
+      "xiaomi",
+      "opencode-go",
+      "opencode",
+      "ollama-cloud",
+      "custom"
+    ]
+  }
+}
