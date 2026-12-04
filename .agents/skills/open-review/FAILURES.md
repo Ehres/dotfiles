@@ -154,3 +154,7 @@ buried here where nothing reads it.
   clean, 108 commits, 242 files (+4788/-2721). Expected the one avatar commit,
   `5a6c3f77e80..HEAD`, 23 files (+731/-139). Creation recorded `HEAD`;
   the ancestor heuristic ignored the closer fork point of the advancing `origin/main`.
+
+- `open-review`, `asset-component`: auto selected `6f7d29b684e2e166f7bd1bfc294249341953089d..HEAD -w`, 7 commits, 48 tracked files (+733/-184) plus 2 untracked. Expected the current edits after testing Storybook: `-w`, 15 tracked files (+67/-86) plus 2 untracked. The invocation did not convey conversational scope; the default included the whole branch.
+
+- `open-review`, `omn-2465-adaptive-input`: the creation reflog selected `input-redesign`, `91e83bf980694faf1ffafa9335c7dc4c7dba3d19..HEAD -w`, 1714 commits, 2880 tracked files (+258785/-94010) and one untracked. The PR targets `main`. For the SearchBar follow-up, reopened with `-w`: 6 tracked files (+15/-37) and one untracked. The creation branch does not establish the current review scope.
