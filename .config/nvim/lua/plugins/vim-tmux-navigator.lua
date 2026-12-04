@@ -1,6 +1,6 @@
 return {
   "christoomey/vim-tmux-navigator",
-  cond = not vim.env.REX_SESSION or vim.env.TMUX ~= nil,
+  cond = not vim.env.REX_BLOCK or vim.env.TMUX ~= nil,
   cmd = {
     "TmuxNavigateLeft",
     "TmuxNavigateDown",

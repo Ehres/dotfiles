@@ -188,8 +188,8 @@ case "${1:-}" in
   request|re-request)
     [ "$#" -eq 3 ] || usage
     validate_repo "$2" && [[ "$3" =~ ^[0-9]+$ ]] || usage
-    if [[ $in_popup == false && -n ${REX_SESSION:-} && -n ${REX_BLOCK:-} ]]; then
-      exec rex 'do' -s "$REX_SESSION" -b "$REX_BLOCK" dash_reviewer_picker "mode=$1" "repo=$2" "pr=$3"
+    if [[ $in_popup == false && -n ${REX_BLOCK:-} ]]; then
+      exec rex 'do' -s "$REX_BLOCK" -b "$REX_BLOCK" dash_reviewer_picker "mode=$1" "repo=$2" "pr=$3"
     fi
     if [[ $1 == request ]]; then
       request_review "$2" "$3"

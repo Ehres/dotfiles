@@ -1,7 +1,7 @@
 local M = {}
 
 function M.focus_pane(direction)
-  local result = vim.system({ "rex", "focus", "-s", vim.env.REX_SESSION, direction }, { text = true }):wait()
+  local result = vim.system({ "rex", "focus", "-s", vim.env.REX_BLOCK, direction }, { text = true }):wait()
   if result.code ~= 0 then
     vim.notify(vim.trim(result.stderr), vim.log.levels.WARN)
   end

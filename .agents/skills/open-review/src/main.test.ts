@@ -485,7 +485,7 @@ function launchDir(): string {
 
 function readyLaunchDeps(overrides: Partial<LaunchDeps> = {}): LaunchDeps {
   return {
-    rexAnchor: () => ({ session: "session:test", block: "block:test" }),
+    rexAnchor: () => "block:test",
     reviewAlreadyOpen: async () => false,
     runReviewPane: async () => {},
     listSessions: () => [],

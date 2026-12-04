@@ -15,10 +15,8 @@ case "$action" in
   *) exit 2 ;;
 esac
 
-if [[ -n "${REX_SESSION:-}" ]]; then
-  window=$(rex window new --json -s "$REX_SESSION" -c "$PWD" "$title" -- "${command[@]}")
-  window_id=$(jq -er '.window_id' <<< "$window")
-  exec rex 'do' session.select "session_id=$REX_SESSION" "window_id=$window_id"
+if [[ -n "${REX_BLOCK:-${REX_SESSION:-}}" ]]; then
+  exec rex window new -s "${REX_BLOCK:-$REX_SESSION}" -c "$PWD" "$title" -- "${command[@]}"
 elif [[ -n "${TMUX:-}" ]]; then
   exec tmux new-window -c "$PWD" -n "$title" "${command[@]}"
 else

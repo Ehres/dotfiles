@@ -14,7 +14,7 @@ local function nav(dir)
     if vim.env.TMUX then
       local socket = vim.split(vim.env.TMUX, ",")[1]
       vim.system({ "tmux", "-S", socket, "select-pane", "-" .. nav_panes[dir] })
-    elseif vim.env.REX_SESSION then
+    elseif vim.env.REX_BLOCK then
       require("config.rex-navigator").focus_pane(dir)
     end
   end

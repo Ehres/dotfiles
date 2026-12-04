@@ -91,7 +91,7 @@ approval or authentication steps to the user.
 
 ## Start an interactive conversation
 
-1. Check that `OPENCODE_SESSION_ID`, `REX_SESSION`, and `REX_BLOCK` are available
+1. Check that `OPENCODE_SESSION_ID` and `REX_BLOCK` are available
    and that `claude`, `opencode`, `python3`, `jq`, and `rex` are installed. If a
    prerequisite is missing, report it rather than choosing a different pane.
 2. Run from OpenCode's working directory. Replace `brief` with the actual
@@ -101,23 +101,22 @@ approval or authentication steps to the user.
 ```bash
 brief='Your self-contained request to Claude Code'
 task_dir="$PWD"
-rex_session="$REX_SESSION"
 hook=$(python3 -c 'import os, shlex; print(shlex.join(["python3", os.path.expanduser("~/.agents/skills/claude-code/scripts/notify.py")]))') || exit
 settings=$(jq -cn --arg hook "$hook" '{hooks:{Stop:[{hooks:[{type:"command",command:$hook,timeout:40}]}]}}') || exit
-created=$(rex split -s "$rex_session" -b "$REX_BLOCK" --split=right \
+created=$(rex split -s "$REX_BLOCK" -b "$REX_BLOCK" --split=right \
   --focus=false --label "Claude Code" -c "$task_dir" --json -- \
   env "OC_CALLBACK_SESSION_ID=$OPENCODE_SESSION_ID" "OC_CALLBACK_DIRECTORY=$PWD" \
     "OC_CALLBACK_SERVER=${OC_CALLBACK_SERVER:-}" \
     claude --settings "$settings" "$brief") || exit
 block=$(printf '%s' "$created" | jq -er '.block_ids[0]') || exit
-printf 'Claude Code pane: %s in %s\n' "$block" "$rex_session"
+printf 'Claude Code pane: %s\n' "$block"
 ```
 
 For an explicit OpenCode server connection, set `OC_CALLBACK_SERVER` to the
 same server URL before launching. The callback uses `opencode api` for service
 discovery and authentication, rather than a hardcoded port or copied credentials.
 
-Keep the Rex session and block IDs in the conversation and tell the user where
+Keep the new block ID in the conversation and tell the user where
 CC is running.
 Check the pane once for startup/trust/authentication dialogs. Leave approvals
 to the user in CC; use the existing Claude Code permission configuration.
@@ -126,11 +125,11 @@ there is no need to poll or ask the user to announce completion.
 
 ## Continue or inspect
 
-Use the saved Rex session and block IDs, not the currently focused pane.
+Use the saved Claude Code block ID for both the session and pane selectors.
 Inspect with:
 
 ```bash
-rex capture -s "$rex_session" -b "$block" --trim --unwrap | tail -n 100
+rex capture -s "$block" -b "$block" --trim --unwrap | tail -n 100
 ```
 
 Send follow-ups only to finish the current request or carry out a new user
@@ -141,11 +140,11 @@ submit separately:
 
 ```bash
 printf '\033[200~%s\033[201~' "$follow_up" |
-  rex send -s "$rex_session" -b "$block" &&
-  rex send-key -s "$rex_session" -b "$block" enter
+  rex send -s "$block" -b "$block" &&
+  rex send-key -s "$block" -b "$block" enter
 ```
 
-Focus the pane with `rex focus -s "$rex_session" "$block"` when requested.
+Focus the pane with `rex focus -s "$block" "$block"` when requested.
 Keep the conversation open unless the user asks to close it.
 
 ## Handle a callback

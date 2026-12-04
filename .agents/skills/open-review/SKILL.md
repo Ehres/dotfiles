@@ -14,7 +14,7 @@ description: Open tuicr in a focused right-side Rex pane so the user can review 
 The script resolves the target, skips empty diffs, and opens a focused pane
 taking 60% of the split beside the invoking Rex block. Rex waits for tuicr to
 exit; the script then **prints the comments**. Run it from a terminal with
-`REX_SESSION` and `REX_BLOCK`. `--exec` runs tuicr in the current terminal
+`REX_BLOCK`. `--exec` runs tuicr in the current terminal
 without automatic comment retrieval.
 
 Pass a target only when the user named one:
