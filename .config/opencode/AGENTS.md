@@ -26,7 +26,11 @@ My GitHub username is `Ehres`.
 
 Use the GitHub CLI (`gh`) for GitHub-related tasks whenever possible.
 
+When running the `babysit-pr` project skill in `orus-tech/orus-monorepo` (direct invocation, handoff from `prepare-pr`, or resumed run), load `orusaurus-feedback` alongside it before starting or resuming the CI loop.
+
 Always add the `🧪 ready` label when creating a pull request.
+
+When keeping something Orusaurus suggested changing, record the decision and its reason in the pull request description and link to the review comment.
 
 Include screenshots in pull request descriptions whenever possible, especially for visible UI changes. Use the `add-attachments-to-pr` skill to upload and embed them; explain any capture blocker.
 
