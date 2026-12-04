@@ -4,6 +4,7 @@
     "@mohak34/opencode-notifier": "0.3.0",
     "@opencode-ai/plugin": "1.18.31",
     "bash-language-server": "^5.6.0",
+    "superpowers": "https://codeload.github.com/obra/superpowers/tar.gz/refs/tags/v7.0.2",
     "typescript-language-server": "^5.3.0",
     "vscode-langservers-extracted": "^4.10.0"
   }

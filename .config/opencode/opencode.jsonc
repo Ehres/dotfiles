@@ -68,6 +68,7 @@
     },
   },
   "permissions": [
+    { "action": "skill", "resource": "superpowers-*", "effect": "deny" },
     { "action": "question", "resource": "*", "effect": "allow" },
     { "action": "external_directory", "resource": "*", "effect": "ask" },
     {

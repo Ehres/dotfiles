@@ -17,6 +17,9 @@ importers:
       bash-language-server:
         specifier: ^5.6.0
         version: 5.8.1
+      superpowers:
+        specifier: https://codeload.github.com/obra/superpowers/tar.gz/refs/tags/v7.0.2
+        version: https://codeload.github.com/obra/superpowers/tar.gz/refs/tags/v7.0.2
       typescript-language-server:
         specifier: ^5.3.0
         version: 5.3.0
@@ -338,6 +341,10 @@ packages:
 
   shellwords@0.1.1:
     resolution: {integrity: sha512-vFwSUfQvqybiICwZY5+DAWIPLKsWO31Q91JSKl3UYv+K5c2QRPzn0qzec6QPu1Qc9eHYItiP3NdJqNVqetYAww==}
+
+  superpowers@https://codeload.github.com/obra/superpowers/tar.gz/refs/tags/v7.0.2:
+    resolution: {integrity: sha512-9L4/QWTmkgvpbw2Cp5zN13HRmAE+rAUdMtDA2Ir0sf6rbv0/s8kFk3OIfqzXa1HMgxXGd9mQvSUAh66mTNa2Rg==, tarball: https://codeload.github.com/obra/superpowers/tar.gz/refs/tags/v7.0.2}
+    version: 7.0.2
 
   to-regex-range@5.0.1:
     resolution: {integrity: sha512-65P7iz6X5yEr1cwcgvQxbbIw7Uk3gOy5dIdtZ4rDveLqhrdJP+Li/Hx6tyK0NEb+2GCyneCMJiGqrADCSNk8sQ==}
@@ -730,6 +737,8 @@ snapshots:
   shebang-regex@3.0.0: {}
 
   shellwords@0.1.1: {}
+
+  superpowers@https://codeload.github.com/obra/superpowers/tar.gz/refs/tags/v7.0.2: {}
 
   to-regex-range@5.0.1:
     dependencies:
