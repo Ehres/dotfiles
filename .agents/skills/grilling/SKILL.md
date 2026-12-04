@@ -7,6 +7,8 @@ Interview the user relentlessly until you reach a shared understanding. Map this
 
 Work the tree in **rounds**. The **frontier** is every decision whose prerequisites are already settled: the questions you can ask _now_ without guessing at answers you haven't heard yet. Ask the whole frontier in one round: number each question and give your recommended answer. Then wait for the user's answers before the next round.
 
+For every `@grill-me` round, ask through the native question tool: `question` in OpenCode or `AskUserQuestion` in Claude Code. Put your recommendation in the tool's options.
+
 Format a round like so:
 
 ```
