@@ -1,6 +1,6 @@
 prSections:
   - title: My Pull Requests
-    filters: -head:chore-pharaoh-adoption-method is:open repo:orus-tech/orus-monorepo author:@me
+    filters: is:open repo:orus-tech/orus-monorepo author:@me
   - title: Needs My Review
     filters: is:open review-requested:@me
   - title: Involved
