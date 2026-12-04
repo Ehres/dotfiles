@@ -17,8 +17,15 @@ WINDOW_JSON=$("$YABAI_BIN" -m query --windows | "$JQ_BIN" -c --arg app "$APP_NAM
 	 [$eligible[] | select(.subrole != "AXStandardWindow" or ."is-sticky" == true)]) | first
 ')
 
+if [ "$APP_NAME" = Rex ] && [ "$("$YABAI_BIN" -m config mouse_follows_focus)" = on ]; then
+	# A space switch can move the pointer before the Rex window rule applies.
+	trap '"$YABAI_BIN" -m config mouse_follows_focus on' EXIT
+	"$YABAI_BIN" -m config mouse_follows_focus off
+fi
+
 if [ -z "$WINDOW_JSON" ] || [ "$WINDOW_JSON" = "null" ]; then
-	exec "$OPEN_BIN" -a "$APP_NAME"
+	"$OPEN_BIN" -a "$APP_NAME"
+	exit
 fi
 
 SPACE_ID=$(printf '%s\n' "$WINDOW_JSON" | "$JQ_BIN" -r '.space')

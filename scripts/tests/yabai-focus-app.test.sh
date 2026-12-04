@@ -13,6 +13,8 @@ cat >"$TMP_DIR/yabai" <<'EOF'
 printf 'yabai %s\n' "$*" >>"$CALLS"
 if [ "$*" = "-m query --windows" ]; then
 	cat "$WINDOWS"
+elif [ "$*" = "-m config mouse_follows_focus" ]; then
+	echo on
 elif [ "$*" = "-m query --spaces --space" ]; then
 	IFS= read -r FOCUSED <"$FOCUSED_SPACE_FILE"
 	printf '{"index": %s}\n' "$FOCUSED"
@@ -127,5 +129,16 @@ run_focus Dia
 assert_calls 'yabai -m query --windows
 yabai -m query --spaces --space
 yabai -m window --focus 25933'
+
+: >"$CALLS"
+printf '%s\n' '[{"id": 20, "app": "Rex", "space": 1, "is-minimized": false, "is-hidden": false}]' >"$WINDOWS"
+run_focus Rex
+assert_calls 'yabai -m query --windows
+yabai -m config mouse_follows_focus
+yabai -m config mouse_follows_focus off
+yabai -m query --spaces --space
+yabai -m space --focus 1
+yabai -m window --focus 20
+yabai -m config mouse_follows_focus on'
 
 printf '%s\n' 'yabai-focus-app tests passed'
