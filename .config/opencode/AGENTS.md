@@ -38,6 +38,8 @@ Include screenshots in pull request descriptions whenever possible, especially f
 
 When designing changes or reviewing code, check and apply the project's documented coding rules, guidelines, and standards.
 
+Separate logical blocks with one blank line when their purpose changes, in both JS/TS and JSX. Keep statements or elements that serve the same purpose together.
+
 ## Linear
 
 When work is associated with a Linear issue, move it to `In Progress` before starting implementation.
