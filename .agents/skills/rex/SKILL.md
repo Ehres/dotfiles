@@ -9,9 +9,5 @@ metadata:
 Run `rex __internal skill` and follow the guide it prints. The guide comes from
 the installed Rex CLI, so it describes the commands available in that version.
 
-Local override for “Name the session”: preserve the current Rex session name,
-including a generated name, when work starts or changes. Rename a session only
-when the user explicitly asks you to rename it.
-
 If the command fails, the installed Rex version predates the guide. Start with
 `rex whoami --json`, then use `rex --help` and `rex COMMAND --help`.
