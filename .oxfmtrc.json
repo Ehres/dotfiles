@@ -1,0 +1,56 @@
+{
+  "$schema": "https://raw.githubusercontent.com/oxc-project/oxc/main/npm/oxfmt/configuration_schema.json",
+  "overrides": [
+    {
+      "files": [
+        "*.md"
+      ],
+      "options": {
+        "printWidth": 80,
+        "proseWrap": "always"
+      }
+    }
+  ],
+  "ignorePatterns": [
+    ".agents/skills/accessibility/**",
+    ".agents/skills/adr-skill/**",
+    ".agents/skills/ask-matt/**",
+    ".agents/skills/avoid-ai-writing/**",
+    ".agents/skills/building-components/**",
+    ".agents/skills/code-review/**",
+    ".agents/skills/codebase-design/**",
+    ".agents/skills/commit-splitter/**",
+    ".agents/skills/diagnosing-bugs/**",
+    ".agents/skills/documentation-writer/**",
+    ".agents/skills/domain-modeling/**",
+    ".agents/skills/figma/**",
+    ".agents/skills/find-skills/**",
+    ".agents/skills/grill-me/**",
+    ".agents/skills/grill-with-docs/**",
+    ".agents/skills/grilling/**",
+    ".agents/skills/handoff/**",
+    ".agents/skills/implement/**",
+    ".agents/skills/implement-spec/**",
+    ".agents/skills/improve-codebase-architecture/**",
+    ".agents/skills/make-interfaces-feel-better/**",
+    ".agents/skills/pr/**",
+    ".agents/skills/prototype/**",
+    ".agents/skills/research/**",
+    ".agents/skills/retro/**",
+    ".agents/skills/setup-matt-pocock-skills/**",
+    ".agents/skills/show-me/**",
+    ".agents/skills/tdd/**",
+    ".agents/skills/teach/**",
+    ".agents/skills/to-questionnaire/**",
+    ".agents/skills/to-spec/**",
+    ".agents/skills/to-tickets/**",
+    ".agents/skills/triage/**",
+    ".agents/skills/ui-ux-pro-max/**",
+    ".agents/skills/vercel-composition-patterns/**",
+    ".agents/skills/vercel-react-best-practices/**",
+    ".agents/skills/wait-what/**",
+    ".agents/skills/wayfinder/**",
+    ".agents/skills/wizard/**",
+    ".agents/skills/writing-for-agents/**"
+  ]
+}

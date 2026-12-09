@@ -22,6 +22,10 @@ node_modules
 .+~
 \#.*\#
 
+# Formatter config for this repo only. Stowed as ~/.oxfmtrc.json, oxfmt would
+# pick it up in every project under $HOME that has no config of its own.
+^/\.oxfmtrc\.json$
+
 # Repo documentation and artefacts: these describe the repo, they are not
 # configuration that belongs in $HOME.
 ^/README\.md$

@@ -77,6 +77,39 @@ local function formatters_for(bufnr)
   return { "oxfmt", "prettier", stop_after_first = true }
 end
 
+-- The config dir is stowed from the dotfiles repo, so resolving it locates the repo.
+local dotfiles_root = vim.fs.dirname(vim.fs.dirname(vim.fn.resolve(vim.fn.stdpath("config"))))
+
+-- Stowed files are often opened through their $HOME symlink, outside the repo.
+local function dotfiles_path(filename)
+  local real = filename ~= "" and vim.uv.fs_realpath(filename) or nil
+  if real and vim.startswith(real, dotfiles_root .. "/") then
+    return real
+  end
+end
+
+local function dotfiles_oxfmt_formatter()
+  return {
+    inherit = "oxfmt",
+    args = function(_, ctx)
+      return { "--stdin-filepath", dotfiles_path(ctx.filename) }
+    end,
+    cwd = function()
+      return dotfiles_root
+    end,
+  }
+end
+
+local function markdown_formatters_for(default)
+  return function(bufnr)
+    if dotfiles_path(vim.api.nvim_buf_get_name(bufnr)) then
+      return { "dotfiles_oxfmt" }
+    end
+
+    return default
+  end
+end
+
 local function tailwind_formatters_for(bufnr)
   local context = tailwind_context(vim.api.nvim_buf_get_name(bufnr))
   return context and context.sequence or {}
@@ -345,6 +378,9 @@ return {
 
       opts.formatters.orus_oxlint_fix = oxlint_formatter()
       opts.formatters.orus_eslint_fix = eslint_formatter()
+      opts.formatters.dotfiles_oxfmt = dotfiles_oxfmt_formatter()
+
+      opts.formatters_by_ft.markdown = markdown_formatters_for(opts.formatters_by_ft.markdown)
 
       for _, ft in ipairs({ "javascript", "javascriptreact", "typescript", "typescriptreact" }) do
         opts.formatters_by_ft[ft] = formatters_for
