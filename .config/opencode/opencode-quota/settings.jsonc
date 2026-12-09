@@ -19,7 +19,6 @@
   },
   "providers": {
     "off": [
-      "anthropic",
       "copilot",
       "anthropic-api",
       "openrouter",
