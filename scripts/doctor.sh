@@ -178,6 +178,24 @@ else
   warn "jq not on PATH -- cannot run yabai-focus-app tests"
 fi
 
+# .yabairc loads the scripting addition through a NOPASSWD sudoers rule pinned
+# to the binary's sha256. Every `brew upgrade yabai` changes the hash, sudo then
+# asks for a password nobody sees, and `space --focus` exits 0 without moving.
+sudoers=/private/etc/sudoers.d/yabai
+if yabai_bin=$(command -v yabai); then
+  if [[ ! -r "$sudoers" ]]; then
+    warn "$sudoers is missing -- .yabairc cannot load the scripting addition"
+  else
+    expected_hash=$(shasum -a 256 "$yabai_bin" | cut -d' ' -f1)
+    if grep -q "sha256:$expected_hash" "$sudoers"; then
+      ok "sudoers hash matches the yabai binary"
+    else
+      fail "sudoers hash does not match $yabai_bin (upgraded?) -- the scripting addition cannot load. Run:
+        echo \"\$(whoami) ALL=(root) NOPASSWD: sha256:$expected_hash $yabai_bin --load-sa\" | sudo tee $sudoers"
+    fi
+  fi
+fi
+
 # --------------------------------------------------------------------------
 section "open-review"
 # The skill's decisions live in TypeScript so a wrong target can be pinned by a
