@@ -197,6 +197,27 @@ if yabai_bin=$(command -v yabai); then
 fi
 
 # --------------------------------------------------------------------------
+section "live-preview"
+# tkmp is a cargo install pinned to the audited commit, so no Brewfile entry
+# covers it. Without it the skill silently degrades to printing a path.
+if command -v tkmp >/dev/null || [[ -x "$HOME/.cargo/bin/tkmp" ]]; then
+  ok "tkmp installed"
+else
+  warn "tkmp missing -- the live-preview skill opens no pane. Run:
+        cargo install --git https://github.com/tfcace/tkmp --rev 1c7cb99 --locked"
+fi
+
+if command -v jq >/dev/null; then
+  if bash .agents/skills/live-preview/tests/open-preview.sh >/dev/null 2>&1; then
+    ok "live-preview tests pass"
+  else
+    fail "live-preview tests fail -- run: bash .agents/skills/live-preview/tests/open-preview.sh"
+  fi
+else
+  warn "jq not on PATH -- cannot run live-preview tests"
+fi
+
+# --------------------------------------------------------------------------
 section "open-review"
 # The skill's decisions live in TypeScript so a wrong target can be pinned by a
 # test instead of being rediscovered. A silent regression here shows up only as
