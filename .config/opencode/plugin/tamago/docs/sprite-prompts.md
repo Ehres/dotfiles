@@ -676,30 +676,32 @@ Old jellyfish, chibi, big round domed bell, faded dusty teal grey with soft grad
 
 ### 16. chameleon — caméléon
 
-- [ ] adult  - [ ] hatchling  - [ ] young  - [ ] elder
+- [x] adult  - [x] hatchling  - [x] young  - [x] elder
+
+Tirages et palette choisie à la main : `docs/sprites/chameleon/SOURCES.md`.
 
 **adult**
 
 ```
-Green chameleon, round body, a tightly curled tail, a crest along its back, gripping feet, chibi, front view, full body, thick dark outline, solid flat colour areas, no shading, big round black eyes set wide apart
+Adult chameleon, chibi, big round head with small crest, lime green skin with soft gradients, orange and yellow stripes, pale belly, big curled spiral tail at its side, pink blush, smile, two identical big round black eyes with white highlights, sitting, front view, full body, thick dark outline
 ```
 
-**hatchling**
+**hatchling** — tiré en `26 × 26`
 
 ```
-Green chameleon as a hatchling, no crest, a short straight tail, an oversized head, chibi, front view, full body, thick dark outline, solid flat colour areas, no shading, big round black eyes set wide apart
+Newborn baby chameleon just hatched, super chibi, giant round head twice as big as its tiny bean body, cracked white eggshell worn on its head like a hat, pale lime yellow skin, stubby paws, tiny curled tail, pink blush, happy smile, huge round black eyes with white highlights, thick dark outline
 ```
 
 **young**
 
 ```
-Green chameleon as a young chameleon, a small crest appearing, a tail beginning to curl, chibi, front view, full body, thick dark outline, solid flat colour areas, no shading, big round black eyes set wide apart
+Young chameleon, chibi, big round head with tiny crest, bright fresh green skin with soft gradients, few yellow stripes, pale belly, small curled spiral tail at its side, pink blush, smile, two identical big round black eyes with white highlights, sitting, front view, full body, thick dark outline
 ```
 
 **elder**
 
 ```
-Green chameleon in old age, faded patchy colour, a worn crest, a stiff tail, chibi, front view, full body, thick dark outline, solid flat colour areas, no shading, big round black eyes set wide apart
+Old chameleon, chibi, big round head with worn crest, faded olive grey green skin with soft gradients, pale dull orange stripes, bushy white eyebrows, curled spiral tail at its side, tiny mouth, two identical round black eyes with white highlights, sitting, front view, full body, thick dark outline
 ```
 
 ---
