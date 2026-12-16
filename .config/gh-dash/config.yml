@@ -97,6 +97,14 @@ keybindings:
       name: re-request review
       command: >-
         "$HOME/scripts/gh-dash-reviewers" re-request "{{.RepoName}}" "{{.PrNumber}}"
+    - key: b
+      name: open storybook
+      command: >-
+        "$HOME/scripts/gh-dash-storybook" open "{{.RepoName}}" "{{.PrNumber}}"
+    - key: B
+      name: copy storybook url
+      command: >-
+        "$HOME/scripts/gh-dash-storybook" copy "{{.RepoName}}" "{{.PrNumber}}"
 
 repoPaths: {}
 theme:

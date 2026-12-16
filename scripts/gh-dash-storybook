@@ -1,0 +1,57 @@
+#!/bin/bash
+# Open or copy the Storybook that Chromatic published for a pull request.
+#
+# Chromatic reports one "Storybook Publish: <project>" commit status per
+# project, whose target URL is the published Storybook.
+
+set -uo pipefail
+
+usage() {
+  printf 'usage: %s {open|copy} <owner/repo> <pr-number>\n' "$0" >&2
+  exit 2
+}
+
+# gh-dash redraws as soon as the command exits, which would hide the message.
+report() {
+  printf '%s\n' "$1" >&2
+  if [[ -t 0 ]]; then
+    read -rp 'Press Enter to close… ' _
+  fi
+  exit 0
+}
+
+[[ $# -eq 3 && $3 =~ ^[0-9]+$ ]] || usage
+action=$1 repo=$2 pr=$3
+[[ $action == open || $action == copy ]] || usage
+
+checks=$(gh pr view "$pr" --repo "$repo" --json statusCheckRollup) ||
+  report "Could not read the checks of $repo#$pr."
+
+storybooks=$(jq -r '
+  .statusCheckRollup[]
+  | select((.context // "") | startswith("Storybook Publish"))
+  | select(.state == "SUCCESS" and (.targetUrl // "") != "")
+  | [(.context | ltrimstr("Storybook Publish: ")), .targetUrl]
+  | @tsv
+' <<<"$checks")
+
+if [[ -z $storybooks ]]; then
+  if jq -e '
+    any(.statusCheckRollup[];
+      ((.workflowName // "") | startswith("Run Chromatic")) and .status != "COMPLETED")
+  ' <<<"$checks" >/dev/null; then
+    report "The Storybook of $repo#$pr is still building."
+  fi
+  report "No Storybook published for $repo#$pr."
+fi
+
+# A pull request touching both Pharaoh and Pharaoh Next publishes two of them.
+if [[ $storybooks == *$'\n'* ]]; then
+  storybooks=$(fzf --delimiter=$'\t' --header="enter: $action Storybook | esc: cancel" <<<"$storybooks") || exit 0
+fi
+url=${storybooks#*$'\t'}
+
+case "$action" in
+  open) open "$url" ;;
+  copy) printf '%s' "$url" | pbcopy ;;
+esac
