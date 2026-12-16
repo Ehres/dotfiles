@@ -71,7 +71,8 @@ Mesuré sur le chat, le 2026-09-29 :
   que pixler réussit, la même pour les quatre stades, plutôt que payer des
   tirages contre elle ; un tirage tourné du mauvais côté se retourne en
   miroir, gratuitement.
-- **300 caractères au plus** par prompt : pixler refuse au-delà.
+- **300 caractères environ** par prompt : pixler a refusé des prompts plus
+  longs, mais en a accepté un de 303 sans le couper.
 - **Pixler remplit toujours la toile.** Un bébé tiré en 32 × 32 a la taille
   de l'adulte, quel que soit le prompt. Pour un stade plus petit, tirer sur
   une toile plus petite (le hatchling hamster en 20 × 20) puis le poser dans
@@ -615,30 +616,32 @@ Make this robot elderly: a white bushy moustache-like vent grille under the eyes
 
 ### 14. ghost — fantôme
 
-- [ ] adult  - [ ] hatchling  - [ ] young  - [ ] elder
+- [x] adult  - [x] hatchling  - [x] young  - [x] elder
+
+Tirages et palette choisie à la main : `docs/sprites/ghost/SOURCES.md`.
 
 **adult**
 
 ```
-Pale white ghost, round head, a short wavy trailing tail instead of legs, no arms, chibi, front view, full body, thick dark outline, solid flat colour areas, no shading, big round black eyes set wide apart
+Adult ghost, chibi, big round head flowing into a wide wavy sheet body with a curled trailing tail, pearly white with soft lavender gradients, pink blush, tiny smile, two identical big round black eyes with white highlights, front view facing the viewer, full body, thick dark outline
 ```
 
 **hatchling**
 
 ```
-Pale white ghost as a small wisp, a round blob, no tail, smooth edges, chibi, front view, full body, thick dark outline, solid flat colour areas, no shading, big round black eyes set wide apart
+Baby ghost, extremely chibi, small round wisp like a soft flame with a tiny curl on top, pale bluish white with soft gradients, no arms, tiny wavy bottom edge, pink blush, two identical huge round black eyes with white highlights, front view facing the viewer, full body, thick dark outline
 ```
 
 **young**
 
 ```
-Pale white ghost as a young ghost, a defined head, a short tail beginning to form, chibi, front view, full body, thick dark outline, solid flat colour areas, no shading, big round black eyes set wide apart
+Young ghost, chibi, one rounded bedsheet shape, head and body in one piece, short wavy hem, tiny stubby arms, small curled tail, luminous pale blue white with soft lavender gradients, pink blush, tiny smile, identical big round black eyes with white highlights, front view, full body, thick dark outline
 ```
 
 **elder**
 
 ```
-Pale white ghost ancient, frayed tattered edges, a faded body, drooping eyes, chibi, front view, full body, thick dark outline, solid flat colour areas, no shading, big round black eyes set wide apart
+Old ghost, chibi, big round head flowing into a wide sheet body with torn ragged edges, faded greyish lavender with soft gradients, bushy white eyebrows, curled trailing tail, two identical round black eyes with white highlights, front view facing the viewer, full body, thick dark outline
 ```
 
 ### 15. jellyfish — méduse
