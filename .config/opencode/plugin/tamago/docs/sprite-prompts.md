@@ -646,30 +646,32 @@ Old ghost, chibi, big round head flowing into a wide sheet body with torn ragged
 
 ### 15. jellyfish — méduse
 
-- [ ] adult  - [ ] hatchling  - [ ] young  - [ ] elder
+- [x] adult  - [x] hatchling  - [x] young  - [x] elder
+
+Tirages et palette choisie à la main : `docs/sprites/jellyfish/SOURCES.md`.
 
 **adult**
 
 ```
-Pale blue jellyfish, a domed bell, a ring of short frilled tentacles beneath, chibi, front view, full body, thick dark outline, solid flat colour areas, no shading, big round black eyes set wide apart
+Adult jellyfish, chibi, big round domed bell, translucent turquoise with soft gradients and pale glowing spots, frilly rim, soft pink ruffled arms and curling tentacles below, pink blush, tiny smile, two identical big round black eyes with white highlights, front view, full body, thick dark outline
 ```
 
 **hatchling**
 
 ```
-Pale blue jellyfish as a polyp, a tiny smooth bell, no tentacles at all, chibi, front view, full body, thick dark outline, solid flat colour areas, no shading, big round black eyes set wide apart
+Baby jellyfish, extremely chibi, one small round dome like a soft jelly drop, pale aqua mint with soft gradients, tiny wavy rim, a few very short stubby pink tentacles, pink blush, two identical huge round black eyes with white highlights, front view, full body, thick dark outline
 ```
 
 **young**
 
 ```
-Pale blue jellyfish as a young jellyfish, short even tentacles, a bell with faint ridges, chibi, front view, full body, thick dark outline, solid flat colour areas, no shading, big round black eyes set wide apart
+Young jellyfish, chibi, big round domed bell, bright aqua with soft gradients and a glossy highlight, short frilly rim, six short straight pink tentacles, pink blush, small smile, two identical big round black eyes with white highlights, front view, full body, thick dark outline
 ```
 
 **elder**
 
 ```
-Pale blue jellyfish in old age, a torn bell, broken uneven tentacles, chibi, front view, full body, thick dark outline, solid flat colour areas, no shading, big round black eyes set wide apart
+Old jellyfish, chibi, big round domed bell, faded dusty teal grey with soft gradients and pale spots, bushy white eyebrows, worn ragged rim, long thin pale mauve tentacles, tiny mouth, two identical round black eyes with white highlights, front view, full body, thick dark outline
 ```
 
 ### 16. chameleon — caméléon
