@@ -27,13 +27,19 @@ Les quatre stades posent sur la ligne 31.
 | --- | --- | --- | --- |
 | hatchling | `gen_53773ec4-57f3-4c03-bde0-174c37a0c773`, édition de l'adult | 0 | descendu d'un pixel |
 | young | `gen_b2c6c645-7fa4-4ba3-b0a5-46bf44178b25`, édition de l'adult | 0 | descendu de deux pixels |
-| adult | `gen_87e47daf-7bc9-49f0-9510-484670bfa4f7` | 2 | descendu d'un pixel |
-| elder | `gen_99bdf0df-87fd-4697-9754-1288b2b3e27f`, édition de l'adult | 0 | descendu d'un pixel |
+| adult | `gen_87e47daf-7bc9-49f0-9510-484670bfa4f7` | 2 | descendu d'un pixel, visage redessiné |
+| elder | `gen_99bdf0df-87fd-4697-9754-1288b2b3e27f`, édition de l'adult | 0 | descendu d'un pixel, visage et moustache redessinés |
 
 Les coordonnées sont en pixels, comptées à partir de 0 depuis le coin en haut
 à gauche, sur le tirage avant qu'il soit descendu. Le tirage de l'adult est
 fait à `maxColors: 16`, `transparent: true`, `count: 3` ; une édition rend
 une seule image.
+
+Le visage de l'adult et de l'elder ne fait que cinq pixels de large : les yeux
+du tirage ne s'y lisaient pas, et aucune expression n'y tenait. Il est
+redessiné à la main sur les lignes 4 à 7 du PNG : deux yeux noirs de 2 x 2,
+leur reflet en haut à gauche, un nez clair entre les deux. La moustache de
+l'elder, ligne 8, est rendue symétrique.
 
 ## Prompts
 
@@ -63,5 +69,5 @@ Make this robot a young robot: medium round head with two big round black eyes w
 Make this robot elderly: a white bushy moustache-like vent grille under the eyes, rust spots on the shoulders, a walking cane in one hand, dim flickering teal core, keep the same body shape, steel colors and two round black eyes.
 ```
 
-La moustache et la canne demandées pour l'elder ne se lisent pas à 32 x 32 ;
-seule la rouille est restée.
+La canne demandée pour l'elder se lit à peine à 32 x 32 ; la rouille et la
+moustache redessinée portent l'âge.
