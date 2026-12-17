@@ -746,30 +746,33 @@ Elderly phoenix, chibi, big round head blending into a plump round body, same fa
 
 ### 18. kraken — kraken
 
-- [ ] adult  - [ ] hatchling  - [ ] young  - [ ] elder
+- [x] adult  - [x] hatchling  - [x] young  - [x] elder
+
+Tirages, adults écartés et palette choisie à la main :
+`docs/sprites/kraken/SOURCES.md`.
 
 **adult**
 
 ```
-Deep blue kraken, a large domed head, thick coiling tentacles, two small horns, chibi, front view, full body, thick dark outline, solid flat colour areas, no shading, big round black eyes set wide apart
+Kraken, menacing giant squid monster, chibi, tall pointed mantle head with small side fins, pale silver grey skin with soft gradients to dark navy, two identical big glowing red eyes, long curling dark tentacles with pale suckers spread around, symmetrical, front view, full body, thick dark outline
 ```
 
 **hatchling**
 
 ```
-Deep blue kraken as a hatchling, a small round head, four short tentacles, no horns, chibi, front view, full body, thick dark outline, solid flat colour areas, no shading, big round black eyes set wide apart
+Baby squid monster, extremely chibi, giant teardrop shaped head on tiny body, very pale silver white skin with soft grey gradients, two identical huge round glowing red eyes, a few tiny short dark tentacles, cute, symmetrical, front view, full body, thick dark outline
 ```
 
 **young**
 
 ```
-Deep blue kraken as a young kraken, six thicker tentacles, horn buds pushing through, chibi, front view, full body, thick dark outline, solid flat colour areas, no shading, big round black eyes set wide apart
+Young squid monster, chibi, big pointed mantle head, light silver grey skin with soft gradients to navy, two identical big round glowing red eyes, six short curling dark navy tentacles with pale suckers, symmetrical, front view, full body, thick dark outline
 ```
 
 **elder**
 
 ```
-Deep blue kraken ancient, a scarred head, one tentacle stubbed short, a chipped horn, chibi, front view, full body, thick dark outline, solid flat colour areas, no shading, big round black eyes set wide apart
+Ancient giant squid monster, chibi, huge heavy sagging mantle head with bent drooping tip, scars and barnacles, faded ash grey skin with soft gradients to dark navy, two glowing red eyes under heavy brows, long limp tentacles dragging on the ground, front view, full body, thick dark outline
 ```
 
 ### 19. unicorn — licorne
