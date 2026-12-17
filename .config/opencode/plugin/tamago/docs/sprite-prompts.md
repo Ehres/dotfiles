@@ -112,6 +112,11 @@ Mesuré sur le chat, le 2026-09-29 :
   retouches à la main ne l'ont rendu lisible. Demander « front view facing
   the viewer, two identical eyes » quand l'animal s'y prête.
 
+- **Un plumage continu.** Un visage clair et lisse posé sur un corps sombre se
+  lit comme une tête collée. Sur le phénix, « same faded red orange feathers
+  from head to tail » a réglé ce que cinq essais n'avaient pas réglé.
+- **Un `edit` coûte un crédit**, un tirage à `count: 3` en coûte trois.
+
 ## Le bloc de style
 
 Chaque prompt se termine par :
@@ -710,30 +715,33 @@ Old chameleon, chibi, big round head with worn crest, faded olive grey green ski
 
 ### 17. phoenix — phénix
 
-- [ ] adult  - [ ] hatchling  - [ ] young  - [ ] elder
+- [x] adult  - [x] hatchling  - [x] young  - [x] elder
+
+Tirages, elders écartés et palette choisie à la main :
+`docs/sprites/phoenix/SOURCES.md`.
 
 **adult**
 
 ```
-Orange and gold phoenix, round body, a flame-shaped crest, spread wings, long tail feathers, chibi, front view, full body, thick dark outline, solid flat colour areas, no shading, big round black eyes set wide apart
+Adult phoenix, chibi, round body, flame shaped crest, vivid red orange feathers with soft gradients to gold, small wings spread wide with fiery tips, long glowing flame tail feathers, golden beak, two identical big round black eyes with white highlights, front view, full body, thick dark outline
 ```
 
 **hatchling**
 
 ```
-Orange and gold phoenix as a chick, smouldering grey down with ember specks, no crest, no tail, chibi, front view, full body, thick dark outline, solid flat colour areas, no shading, big round black eyes set wide apart
+Baby phoenix chick, extremely chibi, giant round fluffy head on a tiny body, golden yellow and orange flame down with soft gradients, one small flame on its head, tiny stubby wings, small golden beak, two identical big round black eyes with white highlights, front view, full body, thick dark outline
 ```
 
 **young**
 
 ```
-Orange and gold phoenix as a young phoenix, orange feathers coming in, a small crest, short wings, chibi, front view, full body, thick dark outline, solid flat colour areas, no shading, big round black eyes set wide apart
+Young phoenix, chibi, big round head, bright orange and red flame feathers with soft gradients to gold, small flame crest, short wings raised, short curled flame tail, small golden beak, two identical big round black eyes with white highlights, front view, full body, thick dark outline
 ```
 
 **elder**
 
 ```
-Orange and gold phoenix ancient, ash-grey feathers, a dim crest, a drooping tail, chibi, front view, full body, thick dark outline, solid flat colour areas, no shading, big round black eyes set wide apart
+Elderly phoenix, chibi, big round head blending into a plump round body, same faded red orange feathers from head to tail with soft gradients to gold, droopy flame crest, grey eyebrows, wings drooping like a cloak, flame tail on the ground, round black eyes, front view, full body, thick dark outline
 ```
 
 ### 18. kraken — kraken
