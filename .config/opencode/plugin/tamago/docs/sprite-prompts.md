@@ -777,30 +777,33 @@ Ancient giant squid monster, chibi, huge heavy sagging mantle head with bent dro
 
 ### 19. unicorn — licorne
 
-- [ ] adult  - [ ] hatchling  - [ ] young  - [ ] elder
+- [x] adult  - [x] hatchling  - [x] young  - [x] elder
+
+Tirages, elder écarté et palette choisie à la main :
+`docs/sprites/unicorn/SOURCES.md`.
 
 **adult**
 
 ```
-White unicorn, round body, a spiral horn, a flowing pastel mane, tiny hooves, chibi, front view, full body, thick dark outline, solid flat colour areas, no shading, big round black eyes set wide apart
+Majestic adult unicorn, standing tall on four long slender legs, long arched neck, small head, very long golden spiral horn, pearly white coat, very long flowing lavender mane and tail with mint and peach streaks, golden hooves, big black eye with white highlight, full body, thick dark outline
 ```
 
 **hatchling**
 
 ```
-White unicorn as a foal, the horn a small rounded bud, a fuzzy short mane, legs folded under it, chibi, front view, full body, thick dark outline, solid flat colour areas, no shading, big round black eyes set wide apart
+Baby unicorn foal, extremely chibi, giant round head on tiny body, lying curled up, tiny golden horn bump, pearly white coat, small tuft of lavender mane with mint streak, short fluffy tail, two identical huge round black eyes with white highlights, front view, full body, thick dark outline
 ```
 
 **young**
 
 ```
-White unicorn as a young unicorn, a straight unspiralled horn, a longer mane, lanky legs, chibi, front view, full body, thick dark outline, solid flat colour areas, no shading, big round black eyes set wide apart
+Adult unicorn, chibi, big round head, tall golden spiral horn, pearly white coat with soft lavender gradients, long flowing pastel rainbow mane and tail, golden hooves, two identical big round black eyes with white highlights, pink blush, sitting, front view, full body, thick dark outline
 ```
 
 **elder**
 
 ```
-White unicorn in old age, a dull white coat, a chipped horn, a thin grey mane, chibi, front view, full body, thick dark outline, solid flat colour areas, no shading, big round black eyes set wide apart
+Wise noble elder unicorn, standing proud, head held high, straight back, very long golden spiral horn, small white goatee, bright silver white coat, very long flowing silver lavender mane and tail with mint streaks, fluffy hair over golden hooves, black eye, side view, full body, thick dark outline
 ```
 
 ---
