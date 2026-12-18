@@ -20,6 +20,8 @@ export DEFAULT_LABEL_PADDING=$PADDING_DEFAULT
 
 # Standalone item icon padding (headphones)
 export STANDALONE_ICON_PADDING=$PADDING_RELAXED
+export DESK_LABEL_PADDING=$PADDING_TIGHT
+export DESK_MENU_PADDING=$PADDING_RELAXED
 
 # System group (clock, battery, volume) — bookend pattern
 export SYSTEM_ITEM_PADDING=$GAP_NONE

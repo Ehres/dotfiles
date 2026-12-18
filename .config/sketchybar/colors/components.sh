@@ -41,3 +41,9 @@ export ICON_DISCONNECTED=$DISCONNECTED
 # Timer alert (expired state)
 export TIMER_ALERT_BG=0xcced8796 # RED à 80% opacité
 export TIMER_ALERT_FG=$CRUST     # Texte sombre sur fond rouge
+
+# Sit/stand cycle
+export DESK_SITTING=$STATUS_INFO
+export DESK_STANDING=$STATUS_OK
+export DESK_DUE=$STATUS_REMINDER
+export DESK_MENU_BG=$MENU_BACKGROUND

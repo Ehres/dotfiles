@@ -1,5 +1,20 @@
 # Sketchybar Configuration
 
+## Sit/stand cycle
+
+The chair icon starts a 45-minute sitting interval on first load. The person
+icon marks a 15-minute standing interval. Set both durations in
+[`items/sit_stand.sh`](items/sit_stand.sh) and run `sketchybar --reload`.
+New durations apply from the next interval.
+
+- Left-click to pause or resume. When the orange reminder appears, change
+  position and click to confirm. The next interval starts on confirmation.
+- Right-click to switch early, add five minutes, pause or see today's totals.
+  Right-click again to close the menu.
+- Time awaiting confirmation counts toward the current position. Sleep and
+  manual pauses are excluded. Totals reset at local midnight and are stored
+  in macOS temporary storage, so they may be lost on reboot.
+
 ## Color Design System
 
 Colors are organized in 3 layers following a design token architecture.
