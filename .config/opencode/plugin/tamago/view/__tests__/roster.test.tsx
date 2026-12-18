@@ -11,14 +11,6 @@ import { EGG, OWNER } from "./fixtures.ts";
 import { mount, trim } from "./render.tsx";
 import { TUI_THEME } from "./theme.ts";
 
-// Failing since the Sprite grew to 32 x 32 (task 2): a 16-row Sprite no longer fits DIALOG's
-// fixture height of 26 alongside two roster lines and a Sheet, even with neither a held Trait nor
-// a fifth Career — see the two overflow comments below ("the roster at five Careers" and "the
-// roster at two Careers... holding one Trait"), which park the same defect and the same fix:
-// DIALOG's real value is the user's to measure against the running TUI, not this fixture's to grow.
-// This test throws before reaching either of its two toMatchSnapshot calls, so task 2's
-// --update-snapshots run deleted both of its committed snapshot entries rather than updating them;
-// they return once the overflow is settled, not before.
 test("the roster highlights the first line, moves with the arrows, selects with return", async () => {
   const shown = [tamago(OWNER), tamago(EGG)];
   const lines = ["Tamago · cat · adult · active", "Egg · egg"];
@@ -46,8 +38,8 @@ test("the roster highlights the first line, moves with the arrows, selects with 
 
 /**
  * Parked, not fixed: a real machine's roster is unbounded (adapter/store.ts
- * reads every resting Career file with no limit), so past two entries this
- * overflows DIALOG, and the overflow corrupts rather than clips — the list's
+ * reads every resting Career file with no limit), so past four entries this
+ * overflows DIALOG's 33 rows, and the overflow corrupts rather than clips — the list's
  * first two lines overlay into one, and the sheet's first bar ("energy") is
  * silently dropped, while the xp bar below it survives untouched. Choosing
  * among scrolling, a list cap, or a shorter roster card body is a product
@@ -71,15 +63,13 @@ test("the roster at five Careers: a known overflow, pinned here until it is deci
 });
 
 /**
- * Unlike the five-Careers overflow above, this needs no unbounded list: a
- * roster of just two Careers already overflows DIALOG once the selected one
- * holds a Trait, because the Trait block on its CardBody costs two extra
- * lines (view/card.tsx). It asserts on both roster lines and on every Sheet
- * bar, not just the tail, because at this height the corruption is not the
- * tail: the list's own two lines overlay into one — "Tamago 1" disappears —
- * and the Sheet's first bar ("energy") is silently dropped, while the last
- * Sheet bar and the xp bar beneath it stay intact. Asserting on the tail
- * alone would have passed while missing both.
+ * Two Careers, the selected one holding a Trait: the Trait block on its
+ * CardBody costs two extra lines (view/card.tsx). At DIALOG's old 26 rows this
+ * overflowed, and the corruption was not the tail: the list's own two lines
+ * overlaid into one — "Tamago 1" disappeared — and the Sheet's first bar
+ * ("energy") was silently dropped, while the last Sheet bar and the xp bar
+ * beneath it stayed intact. So it asserts on both roster lines and on every
+ * Sheet bar, not just the tail, which would have passed while missing both.
  */
 test("the roster at two Careers, the selected one holding one Trait: both roster lines and every Sheet bar", async () => {
   const kept = { ...OWNER, picks: { "evolution:hatchling": { trait: "hardy", at: 1 } } };
@@ -99,11 +89,8 @@ test("the roster at two Careers, the selected one holding one Trait: both roster
   expect(shownFrame).toContain(progress(selected, BAR_WIDTH, "en"));
 });
 
-// Overflowing too, and this one used to pass: a roster of one Career drops "énergie" just as the
-// two-Career case above drops "energy", but nothing asserted on the Sheet, so the snapshot was
-// regenerated around the missing bar and recorded the damage as correct. It asserts on every Sheet
-// bar and the xp bar now, like its English neighbour, so it fails for the same honest reason. Its
-// snapshot entry is deleted rather than kept: it comes back when the overflow is settled.
+// Asserts on every Sheet bar and the xp bar, like its English neighbour: at DIALOG's old 26 rows a
+// roster of one Career dropped "énergie", and a snapshot that asserted on nothing recorded it.
 test("the roster reads in French", async () => {
   const one = tamago(OWNER);
   const shown = [one];
