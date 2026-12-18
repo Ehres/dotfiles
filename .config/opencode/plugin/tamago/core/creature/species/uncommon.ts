@@ -1,4 +1,3 @@
-import { DEFAULT_EXPRESSIONS } from "../../appearance/default-expressions.ts";
 import type { SpeciesDef } from "../species.ts";
 
 /** The uncommon Species: marked silhouettes, ears, wings, tentacles, spines, gills. */

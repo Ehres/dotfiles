@@ -7,9 +7,8 @@ import { SWEEP, shift } from "../motion.ts";
 import { MAP_ALPHABET, PIXEL_HEIGHT, SPRITE_HEIGHT, SPRITE_WIDTH, type Frame, type Rect } from "../pixels.ts";
 import { EGG_PALETTE } from "../palette.ts";
 import type { Body } from "../bodies.ts";
-import { DEFAULT_EXPRESSIONS } from "../default-expressions.ts";
 import { ERASE, type Expression, type Expressions } from "../expressions.ts";
-import { EGG_PIXELS, HEART_HEIGHT, expressionsOf, frameAt, heartFrame, periodOf } from "../sprites.ts";
+import { EGG_EXPRESSIONS, EGG_PIXELS, HEART_HEIGHT, expressionsOf, frameAt, heartFrame, periodOf } from "../sprites.ts";
 import { STAGES } from "../../career/stage.ts";
 import { ACTIVITIES } from "../../moment/session.ts";
 import type { SpeciesDef } from "../../creature/species.ts";
@@ -393,10 +392,9 @@ test("a heart Frame keeps the size, wears the heart and the Temperament's eyes",
       const frame = heartFrame(REFERENCE, stage, temperament);
       assert.equal(frame.length, SPRITE_HEIGHT);
       assert.ok(frame.some((row) => row.some((cell) => cell.top === "heart" || cell.bottom === "heart")), `${stage}/${temperament} heart`);
-      // The reference takes DEFAULT_EXPRESSIONS, which paints at palette index 4: the migration
-      // put every Species' old eye colour there. A redrawn Species picks its own index, and this
-      // assertion moves with it.
-      assert.ok(frame.some((row) => row.some((cell) => cell.top === 4 || cell.bottom === 4)), `${stage}/${temperament} eyes`);
+      // Index 4 is in the cat's own map at every Stage, so this only checks the sprite is still
+      // drawn under the heart; that the Temperament changes the eyes is the notEqual below.
+      assert.ok(frame.some((row) => row.some((cell) => cell.top === 4 || cell.bottom === 4)), `${stage}/${temperament} sprite`);
       assert.equal(heartFrame(REFERENCE, stage, temperament), frame, "cached");
     }
   }
@@ -434,7 +432,7 @@ const FIXTURE: SpeciesDef = {
   gender: "m",
   rarity: "common",
   palette: ["#000000", "#ffffff", "#ff0000", "#00ff00", "#0000ff"],
-  expressions: DEFAULT_EXPRESSIONS,
+  expressions: EGG_EXPRESSIONS,
   signature: CAT.signature,
   maps: { hatchling: BODY, young: BODY, adult: BODY, elder: BODY },
 };
@@ -491,7 +489,7 @@ test("two tables holding the same Species id never share a cached Frame", () => 
 const ERASING: SpeciesDef = {
   ...FIXTURE,
   id: "test:erasing",
-  expressions: { ...DEFAULT_EXPRESSIONS, hurt: [[{ at: "head", pixels: [`${ERASE}.${ERASE}`] }]] },
+  expressions: { ...EGG_EXPRESSIONS, hurt: [[{ at: "head", pixels: [`${ERASE}.${ERASE}`] }]] },
   maps: { hatchling: OTHER_BODY20, young: OTHER_BODY20, adult: OTHER_BODY20, elder: OTHER_BODY20 },
 };
 

@@ -1,4 +1,3 @@
-import { DEFAULT_EXPRESSIONS } from "../../appearance/default-expressions.ts";
 import type { SpeciesDef } from "../species.ts";
 
 /** The epic Species: the myth. */

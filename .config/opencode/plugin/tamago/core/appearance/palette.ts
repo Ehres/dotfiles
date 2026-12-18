@@ -14,8 +14,7 @@ export const PALETTE_MAX = 16;
  * the egg reveals neither.
  *
  * The egg's map writes only indices 0 to 2. Indices 3 and 4 exist for the
- * patches: the egg takes DEFAULT_EXPRESSIONS, the migrated table that draws an
- * eye at index 4, so index 3 is a placeholder holding index 4 in place. Both
- * go when the egg is redrawn with a table of its own.
+ * patches: EGG_EXPRESSIONS draws the egg's eyes at index 4, so index 3 is a
+ * placeholder holding index 4 in place.
  */
 export const EGG_PALETTE: Palette = ["#4c4438", "#d9cdb8", "#efe7d6", "#4c4438", "#2a2520"];

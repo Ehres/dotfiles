@@ -1,4 +1,3 @@
-import { DEFAULT_EXPRESSIONS } from "../../appearance/default-expressions.ts";
 import type { SpeciesDef } from "../species.ts";
 
 /** The legendary Species: the dragon alone, so it keeps its standing. */

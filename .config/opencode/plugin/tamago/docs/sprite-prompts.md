@@ -166,11 +166,10 @@ d'une ligne laisse cette ligne visible sous chaque expression — c'est arrivé 
 l'adulte et à l'elder du chat. La tête s'ancre sur un point du visage, à la ligne 5 au plus
 tôt : le cœur du câlin se dessine dans les cinq lignes au-dessus.
 
-**2. Ses propres expressions**, à la place de `expressions:
-DEFAULT_EXPRESSIONS`. Celles par défaut peignent avec la couleur n°5 de la
-palette, qui était l'œil des anciens dessins et n'est plus rien de précis :
-sans ce remplacement, un carré de couleur au hasard apparaît sur les yeux à
-chaque clignement. Le minimum :
+**2. Ses propres expressions.** Il n'y a plus de table par défaut : chaque
+espèce déclare les siennes, et seul l'œuf garde une table commune
+(`EGG_EXPRESSIONS`, dans `core/appearance/sprites.ts`), dessinée dans sa
+propre palette. Le minimum :
 
 ```ts
 expressions: {

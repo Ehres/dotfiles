@@ -1,6 +1,5 @@
 import { REFERENCE, SPECIES, known, mapsOf, tableOf } from "../creature/catalog.ts";
 import type { Anchors, Body } from "./bodies.ts";
-import { DEFAULT_EXPRESSIONS } from "./default-expressions.ts";
 import { ERASE, expressionOf, idOf, petIdOf, type Expressions, type Look, type Point } from "./expressions.ts";
 import { BADGE, BADGE_SLOT, MARK, MARK_SLOT } from "./marks.ts";
 import { BLINK_EVERY, SWEEP, blinksAt, shift, sweepAt } from "./motion.ts";
@@ -49,6 +48,36 @@ export const EGG_PIXELS: readonly string[] = [
   "............0000000.............",
 ];
 
+/** Pins the same pattern to both of the egg's eyes: every look of the egg is symmetric. */
+function eggEyes(pattern: readonly string[]): Look {
+  return [
+    { at: "left_eye", pixels: pattern },
+    { at: "right_eye", pixels: pattern },
+  ];
+}
+
+const EGG_OPEN = [".4.", "444", ".4."];
+const EGG_SHUT = ["...", "444", "..."];
+
+/**
+ * The egg's own looks, drawn in index 4 of EGG_PALETTE and pinned to its two
+ * eyes. Every egg is the same Frame whatever hatches from it, so a Species'
+ * table never reaches it. Exported for the engine's own tests.
+ */
+export const EGG_EXPRESSIONS: Expressions = {
+  open: [eggEyes(EGG_OPEN)],
+  shut: [eggEyes(EGG_SHUT)],
+  thinking: [eggEyes(EGG_OPEN), eggEyes(["...", "444", ".4."])],
+  working: [eggEyes(EGG_OPEN)],
+  waiting: [eggEyes(["444", "4.4", "444"])],
+  hurt: [eggEyes(["4.4", ".4.", "4.4"])],
+  sleeping: [eggEyes(EGG_SHUT)],
+  "pet:cheerful": [eggEyes(["4.4", ".4.", "..."])],
+  "pet:sarcastic": [eggEyes(["...", "444", ".4."])],
+  "pet:stoic": [eggEyes(EGG_OPEN)],
+  "pet:dreamy": [eggEyes(["...", "4.4", "444"])],
+};
+
 /** The egg every Species hatches from: what is inside only shows at hatchling. */
 const EGG: Body = {
   pixels: EGG_PIXELS,
@@ -90,7 +119,7 @@ function tableKey(table: readonly SpeciesDef[]): string {
 
 /**
  * The cache key: every egg shares one entry whatever the table (the egg is EGG and
- * DEFAULT_EXPRESSIONS, neither of which a table can change), an unknown Species shares the
+ * EGG_EXPRESSIONS, neither of which a table can change), an unknown Species shares the
  * reference's, and two tables never share one.
  */
 function keyOf(species: SpeciesId, stage: StageId, table: readonly SpeciesDef[] = SPECIES): string {
@@ -100,15 +129,13 @@ function keyOf(species: SpeciesId, stage: StageId, table: readonly SpeciesDef[] 
 
 /**
  * The Expressions of a Species: its own, merged with the Body's override for
- * that Stage. The egg takes the migrated table whatever hatches from it: its
- * map and its eyes are drawn in EGG_PALETTE, where a redrawn Species' own
- * indices would mean nothing, and every egg has to stay the one same Frame
- * because they all share one cache key. EGG's own override is merged over that
- * table like any other Body's — it is empty today, and the day the egg is
- * redrawn it must not be a field that silently does nothing.
+ * that Stage. The egg takes EGG_EXPRESSIONS whatever hatches from it: its map
+ * and its eyes are drawn in EGG_PALETTE, where a Species' own indices would
+ * mean nothing, and every egg has to stay the one same Frame because they all
+ * share one cache key.
  */
 export function expressionsOf(species: SpeciesId, stage?: StageId, table: readonly SpeciesDef[] = SPECIES): Expressions {
-  if (stage === "egg") return { ...DEFAULT_EXPRESSIONS, ...(EGG.expressions ?? {}) };
+  if (stage === "egg") return EGG_EXPRESSIONS;
   const own = tableOf(species, table);
   if (stage === undefined) return own;
   return { ...own, ...(mapsOf(species, table)[stage].expressions ?? {}) };
