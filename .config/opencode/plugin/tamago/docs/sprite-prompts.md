@@ -812,28 +812,30 @@ Wise noble elder unicorn, standing proud, head held high, straight back, very lo
 
 ### 20. dragon — dragon
 
-- [ ] adult  - [ ] hatchling  - [ ] young  - [ ] elder
+- [x] adult  - [x] hatchling  - [x] young  - [x] elder
+
+Tirages, retouches et tirages écartés : `docs/sprites/dragon/SOURCES.md`.
 
 **adult**
 
 ```
-Red dragon, round body, curved horns, spread bat wings, a spiked tail, chibi, front view, full body, thick dark outline, solid flat colour areas, no shading, big round black eyes set wide apart
+Majestic adult dragon, big head, two long curved golden horns, two identical big glowing amber eyes, dark crimson red scales with soft gradients, golden belly plates, large spread wings with orange membranes, curled spiked tail, sitting upright, symmetrical, front view, full body, thick dark outline
 ```
 
 **hatchling**
 
 ```
-Red dragon as a hatchling, no wings at all, soft pale scales, stubby horn buds, a short tail, chibi, front view, full body, thick dark outline, solid flat colour areas, no shading, big round black eyes set wide apart
+Baby dragon, extremely chibi, giant round head on tiny body, two tiny golden horn bumps, two identical huge round bright yellow eyes with black pupils, dark crimson red scales, golden belly, tiny orange wings, short curled tail, sitting, symmetrical, front view, full body, thick dark outline
 ```
 
 **young**
 
 ```
-Red dragon as a young dragon, small wing stubs, horns piercing through, a thin tail, chibi, front view, full body, thick dark outline, solid flat colour areas, no shading, big round black eyes set wide apart
+Young dragon, chibi, big head, clean simple face, two identical big round bright yellow eyes with black pupils, short golden horns, dark crimson red scales, golden belly, small orange wings, curled tail, sitting upright, symmetrical, front view, full body, thick dark outline
 ```
 
 **elder**
 
 ```
-Red dragon ancient, dulled scales, one chipped horn, tattered wing membranes, chibi, front view, full body, thick dark outline, solid flat colour areas, no shading, big round black eyes set wide apart
+Ancient noble dragon, close-up of its huge head and neck, body cut off by the bottom of the frame, three-quarter view facing right, very long curved golden horns, golden beard, big bright yellow eye, fangs, dark crimson red scales, golden throat, empty top corners, thick dark outline
 ```
