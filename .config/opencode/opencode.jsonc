@@ -81,6 +81,6 @@
     { "action": "shell", "resource": "kubectl * delete *", "effect": "ask" },
     { "action": "shell", "resource": "security *", "effect": "ask" },
   ],
-  "plugins": ["@slkiser/opencode-quota@latest"],
+  "plugins": ["@slkiser/opencode-quota@latest", "/Users/maxime.grebauval/projects/opencode-tamago"],
   "username": "Ehres",
 }

@@ -1,8 +1,0 @@
-minimumReleaseAgeExclude:
-  - '@opencode/ai@2.7.0'
-  - '@opencode/client@2.7.0'
-  - '@opencode/plugin@2.7.0'
-  - '@opencode/protocol@2.7.0'
-  - '@opencode/schema@2.7.0'
-  - '@opencode/theme@2.7.0'
-  - '@opencode/util@2.7.0'

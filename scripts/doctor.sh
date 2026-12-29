@@ -262,39 +262,12 @@ fi
 
 # --------------------------------------------------------------------------
 section "opencode-tamago"
-# The TUI plugin is raw .tsx that Bun compiles when OpenCode starts; nothing
-# checks its types before then, so tsc is the only gate. Same shape as the
-# open-review check: warn, not fail, when node_modules is missing so a fresh
-# clone still passes.
-if [[ -d .config/opencode/plugin/tamago/core ]]; then
-  if ! command -v node >/dev/null; then
-    warn "node not on PATH -- cannot run the opencode-tamago tests"
-  elif (cd .config/opencode/plugin/tamago && node --test "core/**/__tests__/*.test.ts" "adapter/__tests__/*.test.ts" >/dev/null 2>&1); then
-    ok "opencode-tamago tests pass"
-  else
-    fail "opencode-tamago tests fail -- run: (cd .config/opencode/plugin/tamago && node --test \"core/**/__tests__/*.test.ts\" \"adapter/__tests__/*.test.ts\")"
-  fi
-
-  # The views are Solid JSX that only Bun compiles; their frame snapshots are the
-  # only check of what the plugin draws short of launching OpenCode.
-  if ! command -v bun >/dev/null; then
-    warn "bun not on PATH -- cannot run the opencode-tamago view tests"
-  elif (cd .config/opencode/plugin/tamago && bun test view shell >/dev/null 2>&1); then
-    ok "opencode-tamago view tests pass"
-  else
-    fail "opencode-tamago view tests fail -- run: (cd .config/opencode/plugin/tamago && bun test view shell)"
-  fi
-
-  if [[ -x .config/opencode/plugin/tamago/node_modules/.bin/tsc ]]; then
-    if (cd .config/opencode/plugin/tamago && ./node_modules/.bin/tsc --noEmit >/dev/null 2>&1); then
-      ok "opencode-tamago typechecks"
-    else
-      fail "opencode-tamago has type errors -- run: (cd .config/opencode/plugin/tamago && ./node_modules/.bin/tsc --noEmit)"
-    fi
-  else
-    warn "opencode-tamago typecheck skipped -- run 'pnpm install --ignore-workspace' in .config/opencode/plugin/tamago"
-  fi
-
+# The plugin has its own repository, tests and CI; opencode.jsonc loads it from
+# this clone. Without the clone the creature is just absent, so say it here.
+tamago="$HOME/projects/opencode-tamago"
+if [[ ! -f "$tamago/tui.tsx" ]]; then
+  warn "opencode-tamago is not cloned -- run: git clone https://github.com/Ehres/opencode-tamago.git $tamago"
+else
   # The translator matches exact error texts and undocumented fields of the
   # OpenCode release its SDK types were pinned to. A newer OpenCode can change
   # them and the plugin just goes quiet: events stop matching, nothing is
@@ -302,7 +275,7 @@ if [[ -d .config/opencode/plugin/tamago/core ]]; then
   # was published as @opencode-ai/plugin, then as @opencode/plugin; either
   # name is read. `opencode --version` prints "opencode v2.6.4" today and a
   # bare "2.6.4" before, so the version is the first number in its output.
-  pinned=$(sed -nE 's/.*"@opencode(-ai)?\/plugin": *"[^0-9]*([0-9]+\.[0-9]+)\..*/\2/p' .config/opencode/plugin/tamago/package.json)
+  pinned=$(sed -nE 's/.*"@opencode(-ai)?\/plugin": *"[^0-9]*([0-9]+\.[0-9]+)\..*/\2/p' "$tamago/package.json")
   if ! command -v opencode >/dev/null; then
     warn "opencode not on PATH -- cannot compare its version with the pinned SDK ($pinned)"
   elif installed=$(opencode --version 2>/dev/null | sed -nE 's/^[^0-9]*([0-9]+\.[0-9]+)\..*/\1/p' | head -1); [[ -z "$installed" || -z "$pinned" ]]; then
