@@ -422,12 +422,10 @@ Le fixture `DIALOG` est passé de 26 à 33 lignes, la hauteur de la carte la plu
 haute (quatre Traits). Le vrai dialogue `xlarge` fait 116 colonnes et grandit
 avec son contenu, sous une marge d'un quart du terminal. Reste ouvert :
 
-- **Le roster sans limite.** Au-delà de quatre Careers, il déborde encore, et
-  OpenTUI supprime des lignes au milieu plutôt que de couper en bas. Un test le
-  garde visible (`the roster at five Careers`). À décider : un plafond, un
-  défilement ou une carte plus courte dans le roster. Un dialogue `centered`
-  (option de `api.ui.dialog.set`) rendrait aussi le quart de marge aux
-  terminaux bas.
+- ~~Le roster sans limite.~~ **Fait le 2026-12-29** : la liste montre quatre
+  lignes et défile avec le curseur, le titre donne la position. Un dialogue
+  `centered` (option de `api.ui.dialog.set`) rendrait encore le quart de marge
+  aux terminaux bas.
 - **Des « Zzz » sur le sprite endormi.** Aujourd'hui une créature qui dort a les
   yeux fermés (`sleeping`) et un sprite assombri (`TINT` dans
   `view/sprite.tsx`), rien au-dessus de la tête. Un petit motif de Z en pixels,

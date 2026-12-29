@@ -86,7 +86,7 @@ AGENTS.md. Vocabulary lives in `CONTEXT.md`; use those terms.
 ## Verify
 
 `pnpm test` runs `node --test` over core, the adapter and `scripts/__tests__`
-(the PNG importer and the eye tool): 514 tests, all passing.
+(the PNG importer and the eye tool): 516 tests, all passing.
 
 `bun test view shell` for the views and the shell (Bun compiles the Solid
 JSX; the frames are snapshots under `__snapshots__/`, and a changed snapshot
@@ -98,10 +98,9 @@ its content, below a gap of a quarter of the terminal, so a terminal shorter
 than about 45 rows still cuts the card, and the overflow corrupts rather than
 clips: OpenTUI drops rows from the middle (a held Trait's title, the first
 Sheet bar) and keeps the tail. That is why the card and roster tests assert on
-every Trait title and every Sheet bar, not on the last line. One test keeps a
-known overflow on purpose: `the roster at five Careers` pins the unbounded
-roster, which overflows past four Careers until a cap, a scroll or a shorter
-card is decided (see its comment in `view/__tests__/roster.test.tsx`).
+every Trait title and every Sheet bar, not on the last line. The Roster is
+unbounded, so its list shows `ROSTER_ROWS` lines and scrolls: raising that number
+takes rows from the card.
 
 Then `./node_modules/.bin/tsc --noEmit`, and launch OpenCode once for
 anything the snapshots cannot see: colors, the dialog stack, two instances

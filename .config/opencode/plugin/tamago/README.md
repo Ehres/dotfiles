@@ -190,7 +190,7 @@ XP, it talks. The others rest in `roster/`, whole, with their name, species
 and picks. `hatch a new egg` lays a fresh egg and makes it active, but only
 once every creature on the machine is `elder`: a new egg costs a whole career.
 `roster` lists every creature of the machine, the active one first, with the
-highlighted one's card underneath; Enter on a resting creature brings it back
+highlighted one's card underneath; past four, the list scrolls. Enter on a resting creature brings it back
 to the front, and nothing is earned or lost. A window opened before another
 creature came to the front keeps crediting the creature it shows until its
 next flush, then follows the new active one. A window still running an older

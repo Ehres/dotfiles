@@ -63,3 +63,11 @@ export function step(cursor: number, action: "up" | "down", count: number): numb
   const moved = action === "up" ? cursor - 1 : cursor + 1;
   return Math.min(Math.max(moved, 0), Math.max(count - 1, 0));
 }
+
+/** The lines the roster view shows at once: the Roster never shrinks, and the highlighted one's card needs the rest of the dialog. */
+export const ROSTER_ROWS = 4;
+
+/** The first line shown after a move: the list scrolls just enough to keep the cursor among its `ROSTER_ROWS` lines. */
+export function scroll(first: number, cursor: number): number {
+  return Math.min(Math.max(first, cursor - ROSTER_ROWS + 1), cursor);
+}

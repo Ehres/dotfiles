@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { ROSTER_KEYS, blockers, growing, idOf, luck, ordered, rosterAction, step, switchable, type Roster } from "../roster.ts";
+import { ROSTER_KEYS, ROSTER_ROWS, blockers, growing, idOf, luck, ordered, rosterAction, scroll, step, switchable, type Roster } from "../roster.ts";
 import { freshCareer, type Career } from "../../career/career.ts";
 
 const T0 = 1_700_000_000_000;
@@ -69,4 +69,12 @@ test("step moves the cursor by one and stops at both ends", () => {
   assert.equal(step(2, "down", 3), 2);
   assert.equal(step(0, "down", 1), 0);
   assert.equal(step(0, "up", 1), 0);
+});
+
+test("scroll moves the list only when the cursor leaves it, by as little as it takes", () => {
+  assert.equal(scroll(0, 0), 0);
+  assert.equal(scroll(0, ROSTER_ROWS - 1), 0, "the last line shown does not scroll");
+  assert.equal(scroll(0, ROSTER_ROWS), 1);
+  assert.equal(scroll(1, 1), 1, "going back up inside the list does not scroll");
+  assert.equal(scroll(1, 0), 0);
 });

@@ -37,29 +37,39 @@ test("the roster highlights the first line, moves with the arrows, selects with 
 });
 
 /**
- * Parked, not fixed: a real machine's roster is unbounded (adapter/store.ts
- * reads every resting Career file with no limit), so past four entries this
- * overflows DIALOG's 33 rows, and the overflow corrupts rather than clips — the list's
- * first two lines overlay into one, and the sheet's first bar ("energy") is
- * silently dropped, while the xp bar below it survives untouched. Choosing
- * among scrolling, a list cap, or a shorter roster card body is a product
- * decision on a surface this branch was told not to touch, so it is left to
- * the user; this test only pins what happens today so the defect is not
- * forgotten, and does not demand it keep happening.
+ * The Roster is unbounded (adapter/store.ts reads every resting Career file), and an overflowing
+ * dialog drops rows from its middle: so every Sheet bar is asserted, not only the tail.
  */
-test("the roster at five Careers: a known overflow, pinned here until it is decided", async () => {
-  const careers = Array.from({ length: 5 }, (_, i) => ({ ...OWNER, hatchedAt: OWNER.hatchedAt + i }));
-  const activeId = idOf(OWNER);
+test("a roster longer than its list scrolls with the cursor, and the card stays whole", async () => {
+  const careers = Array.from({ length: 7 }, (_, i) => ({ ...OWNER, hatchedAt: OWNER.hatchedAt + i }));
   const shown = careers.map((career) => tamago(career));
-  const lines = careers.map((career, i) => line(career, `Tamago ${i + 1}`, activeId, "en"));
-  const { frame } = await mount(() => (
+  const lines = careers.map((career, i) => line(career, `Tamago ${i + 1}`, idOf(OWNER), "en"));
+  let chosen: Tamago | undefined;
+  const { frame, mockInput } = await mount(() => (
     <ThemeProvider theme={TUI_THEME}>
-      <RosterView tamagos={shown} lines={lines} clock={0} now={0} onSelect={() => {}} />
+      <RosterView tamagos={shown} lines={lines} clock={0} now={0} onSelect={(one) => (chosen = one)} />
     </ThemeProvider>
   ));
-  const shownFrame = trim(await frame());
-  expect(shownFrame).toContain("9,166 / 20,000 xp → elder");
-  expect(shownFrame).toMatchSnapshot();
+  const expectFrame = async (from: number, cursor: number) => {
+    const text = trim(await frame());
+    const listed = text.split("\n").flatMap((row) => /(> )?Tamago (\d) ·/.exec(row)?.slice(1, 3).map((part) => part ?? "").join("") ?? []);
+    expect(listed).toEqual([0, 1, 2, 3].map((i) => `${from + i === cursor ? "> " : ""}${from + i}`));
+    expect(text).toContain(`roster · ${cursor}/7`);
+    for (const bar of sheetLines(shown[cursor - 1] ?? tamago(OWNER), "en")) expect(text).toContain(bar);
+    expect(text).toContain("9,166 / 20,000 xp → elder");
+    return text;
+  };
+  expect(await expectFrame(1, 1)).toMatchSnapshot();
+
+  for (let i = 0; i < 4; i += 1) await mockInput.pressKey("ARROW_DOWN");
+  await expectFrame(2, 5);
+  for (let i = 0; i < 4; i += 1) await mockInput.pressKey("ARROW_DOWN");
+  await expectFrame(4, 7);
+  await mockInput.pressKey("ARROW_UP");
+  await expectFrame(4, 6);
+
+  await mockInput.pressKey("RETURN");
+  expect(chosen).toBe(shown[5]);
 });
 
 /**
