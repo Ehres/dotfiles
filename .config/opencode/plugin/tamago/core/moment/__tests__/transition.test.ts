@@ -57,10 +57,20 @@ test("a failed tool or a session error hurts", () => {
   assert.equal(replay([[{ type: "session_error" }, 0]]).activity, "hurt");
 });
 
+test("a session error ends the work: hurt recovers to idle", () => {
+  const failed = replay([
+    [{ type: "tool_started" }, 0],
+    [{ type: "session_error" }, 1],
+  ]);
+  assert.equal(failed.activity, "hurt");
+  assert.equal(failed.busy, false);
+  assert.equal(replay([[{ type: "tick" }, 1 + HURT_MS]], failed).activity, "idle");
+});
+
 test("hurt recovers after HURT_MS to working when the session is busy, else idle", () => {
   const busy = replay([
     [{ type: "tool_started" }, 0],
-    [{ type: "session_error" }, 1],
+    [{ type: "tool_failed" }, 1],
     [{ type: "tick" }, 1 + HURT_MS - 1],
   ]);
   assert.equal(busy.activity, "hurt");

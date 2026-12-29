@@ -244,8 +244,8 @@ not an Evolution.
 _Avoid_: level up, upgrade, growth
 
 **Tool kind**:
-The family an OpenCode tool belongs to for counting: read, edit, bash or
-other.
+The family an OpenCode tool belongs to for counting: read, edit, bash
+(OpenCode 2 names that tool `shell`) or other.
 _Avoid_: tool type, category
 
 ### The roster

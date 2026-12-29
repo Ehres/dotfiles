@@ -24,8 +24,9 @@ export function transition(start: Session, event: TamagoEvent, now: number, beha
     case "session_busy":
       return busy(session.activity === "idle" ? at(session, "thinking", now) : session, true);
     case "tool_failed":
-    case "session_error":
       return at(session, "hurt", now);
+    case "session_error": // the error ended the work: no idle event follows it
+      return busy(at(session, "hurt", now), false);
     case "question_asked":
     case "permission_asked":
       return at(session, "waiting", now);

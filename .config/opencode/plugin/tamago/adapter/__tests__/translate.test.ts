@@ -24,6 +24,7 @@ test("toolKind buckets tool names", () => {
   assert.equal(toolKind("edit"), "edit");
   assert.equal(toolKind("write"), "edit");
   assert.equal(toolKind("apply_patch"), "edit"); // GPT-style models edit through patches
+  assert.equal(toolKind("shell"), "bash");
   assert.equal(toolKind("bash"), "bash");
   assert.equal(toolKind("webfetch"), "other");
 });
@@ -41,8 +42,9 @@ test("SUBSCRIBED lists every OpenCode 2 event type the translator handles, once,
     "form.created",
     "form.replied",
     "form.cancelled",
-    "session.status",
-    "session.idle",
+    "session.execution.started",
+    "session.execution.succeeded",
+    "session.execution.interrupted",
     "session.execution.failed",
     "session.created",
     "session.deleted",
@@ -74,7 +76,7 @@ test("a successful editing tool is also one file edited, counted without a sessi
 
 test("a failed tool yields tool_failed", () => {
   const t = createTranslator();
-  t(named("c2", "bash"));
+  t(named("c2", "shell"));
   t(called("c2"));
   assert.deepEqual(t(failed("c2", { type: "tool.execution", message: "exit 1" })), [on("s", { type: "tool_failed" })]);
 });
@@ -125,16 +127,16 @@ test("session-bound events target their session", () => {
   assert.deepEqual(t(ev("permission.replied", { sessionID: "s", requestID: "per_1", reply: "once" })), [on("s", { type: "permission_replied", granted: true })]);
   assert.deepEqual(t(ev("permission.replied", { sessionID: "s", requestID: "per_1", reply: "always" })), [on("s", { type: "permission_replied", granted: true })]);
   assert.deepEqual(t(ev("permission.replied", { sessionID: "s", requestID: "per_1", reply: "reject" })), [on("s", { type: "permission_replied", granted: false })]);
-  assert.deepEqual(t(ev("session.idle", { sessionID: "s" })), [on("s", { type: "session_idle" })]);
+  assert.deepEqual(t(ev("session.execution.succeeded", { sessionID: "s" })), [on("s", { type: "session_idle" })]);
   assert.deepEqual(t(ev("session.execution.failed", { sessionID: "s", error: { type: "unknown", message: "boom" } })), [on("s", { type: "session_error" })]);
   assert.deepEqual(t(ev("session.deleted", { sessionID: "s" })), [on("s", { type: "session_gone" })]);
 });
 
-test("session.status maps busy and retry to session_busy and idle to session_idle", () => {
+test("an execution is busy from its start to its success or interruption", () => {
   const t = createTranslator();
-  assert.deepEqual(t(ev("session.status", { sessionID: "s", status: { type: "busy" } })), [on("s", { type: "session_busy" })]);
-  assert.deepEqual(t(ev("session.status", { sessionID: "s", status: { type: "retry", attempt: 1, message: "", next: 0 } })), [on("s", { type: "session_busy" })]);
-  assert.deepEqual(t(ev("session.status", { sessionID: "s", status: { type: "idle" } })), [on("s", { type: "session_idle" })]);
+  assert.deepEqual(t(ev("session.execution.started", { sessionID: "s" })), [on("s", { type: "session_busy" })]);
+  assert.deepEqual(t(ev("session.execution.succeeded", { sessionID: "s" })), [on("s", { type: "session_idle" })]);
+  assert.deepEqual(t(ev("session.execution.interrupted", { sessionID: "s", reason: "user" })), [on("s", { type: "session_idle" })]);
 });
 
 test("session.created counts and tracks top-level sessions only", () => {
@@ -146,14 +148,14 @@ test("session.created counts and tracks top-level sessions only", () => {
 test("a child session seen at creation never moves anyone: its work counts, its prompts and status do not", () => {
   const t = createTranslator();
   t(ev("session.created", { sessionID: "child", parentID: "root" }));
-  t(named("k1", "bash", "child"));
+  t(named("k1", "shell", "child"));
   assert.deepEqual(t(called("k1", "child")), [none({ type: "tool_started" })]);
   assert.deepEqual(t(succeeded("k1", "child")), [none({ type: "tool_finished", kind: "bash" })]);
   assert.deepEqual(t(failed("k2", { type: "unknown", message: "boom" }, "child")), [none({ type: "tool_started" }), none({ type: "tool_failed" })]);
   assert.deepEqual(t(failed("k3", { type: "aborted", message: "" }, "child")), [none({ type: "tool_started" }), none({ type: "tool_cancelled" })]);
   assert.deepEqual(t(ev("session.inbox.enqueued", { sessionID: "child", inboxID: "i9", item: { type: "user" } })), []);
-  assert.deepEqual(t(ev("session.idle", { sessionID: "child" })), []);
-  assert.deepEqual(t(ev("session.status", { sessionID: "child", status: { type: "busy" } })), []);
+  assert.deepEqual(t(ev("session.execution.succeeded", { sessionID: "child" })), []);
+  assert.deepEqual(t(ev("session.execution.started", { sessionID: "child" })), []);
   assert.deepEqual(t(ev("permission.asked", { sessionID: "child" })), []);
   assert.deepEqual(t(ev("session.execution.failed", { sessionID: "child", error: { type: "unknown", message: "" } })), [none({ type: "session_error" })]);
   assert.deepEqual(t(ev("session.step.ended", { sessionID: "child", files: ["a.ts"] })), []);
@@ -161,8 +163,8 @@ test("a child session seen at creation never moves anyone: its work counts, its 
 
 test("a child born before the translator is recognised through the injected predicate", () => {
   const t = createTranslator({ isChild: (id) => id === "old-child" });
-  assert.deepEqual(t(ev("session.idle", { sessionID: "old-child" })), []);
-  assert.deepEqual(t(ev("session.idle", { sessionID: "root" })), [on("root", { type: "session_idle" })]);
+  assert.deepEqual(t(ev("session.execution.succeeded", { sessionID: "old-child" })), []);
+  assert.deepEqual(t(ev("session.execution.succeeded", { sessionID: "root" })), [on("root", { type: "session_idle" })]);
 });
 
 test("unknown or malformed events yield nothing and do not throw", () => {
@@ -170,7 +172,7 @@ test("unknown or malformed events yield nothing and do not throw", () => {
   assert.deepEqual(t(ev("session.compaction.ended", {})), []);
   assert.deepEqual(t(ev("session.tool.input.started", {})), []);
   assert.deepEqual(t(ev("session.inbox.enqueued", {})), []);
-  assert.deepEqual(t(ev("session.idle", {})), []);
+  assert.deepEqual(t(ev("session.execution.succeeded", {})), []);
   assert.deepEqual(t(ev("session.status", { sessionID: "s" })), []);
   assert.deepEqual(t(ev("form.created", {})), []);
   assert.deepEqual(t(ev("session.created")), []);

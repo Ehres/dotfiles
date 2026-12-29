@@ -16,8 +16,9 @@ export const SUBSCRIBED = [
   "form.created",
   "form.replied",
   "form.cancelled",
-  "session.status",
-  "session.idle",
+  "session.execution.started",
+  "session.execution.succeeded",
+  "session.execution.interrupted",
   "session.execution.failed",
   "session.created",
   "session.deleted",
@@ -39,6 +40,7 @@ const KIND_BY_TOOL: Record<string, ToolKind> = {
   patch: "edit",
   apply_patch: "edit",
   multiedit: "edit",
+  shell: "bash", // the name OpenCode 2 gives it
   bash: "bash",
 };
 
@@ -191,13 +193,11 @@ export function createTranslator(options: TranslatorOptions = {}): (event: HostE
       case "form.replied":
       case "form.cancelled":
         return mood(sessionID, { type: "question_replied" });
-      case "session.status": {
-        const status = isRecord(data) && isRecord(data.status) ? str(data.status.type) : undefined;
-        if (status === "idle") return mood(sessionID, { type: "session_idle" });
-        if (status === "busy" || status === "retry") return mood(sessionID, { type: "session_busy" });
-        return [];
-      }
-      case "session.idle":
+      // OpenCode 2 declares `session.status` and `session.idle` but never publishes them: one execution is one busy period.
+      case "session.execution.started":
+        return mood(sessionID, { type: "session_busy" });
+      case "session.execution.succeeded":
+      case "session.execution.interrupted":
         return mood(sessionID, { type: "session_idle" });
       case "session.execution.failed":
         // An interrupt by the user is its own event (`session.execution.interrupted`), never this one.

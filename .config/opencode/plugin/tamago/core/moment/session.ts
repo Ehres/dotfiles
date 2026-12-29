@@ -4,7 +4,7 @@ export type Activity = "idle" | "thinking" | "working" | "waiting" | "hurt" | "s
 export type Session = {
   activity: Activity;
   since: number;
-  /** Whether the OpenCode session is busy, per its own status. */
+  /** Whether the OpenCode session is busy, per its executions. */
   busy: boolean;
 };
 

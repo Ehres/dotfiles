@@ -18,6 +18,7 @@ export type TamagoEvent =
   | { type: "question_replied" }
   | { type: "session_busy" }
   | { type: "session_idle" }
+  /** The OpenCode session stopped on an error: it hurts, and the work is over. */
   | { type: "session_error" }
   | { type: "session_started" }
   | { type: "session_gone" }
