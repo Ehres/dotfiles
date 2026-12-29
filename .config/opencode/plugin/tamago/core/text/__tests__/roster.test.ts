@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { blocked, line, stepsIn } from "../roster.ts";
+import { blocked, stepsIn } from "../roster.ts";
 import { freshCareer, type Career } from "../../career/career.ts";
 
 const T0 = 1_700_000_000_000;
@@ -37,22 +37,4 @@ test("stepsIn announces a new egg or the Tamago that comes to the front, in Fren
   assert.equal(stepsIn(egg(T0), "Tamago", "fr"), "Un nouvel œuf.");
   assert.equal(stepsIn(elder(T0, { name: { value: "Momo", at: 1 } }), "Tamago", "fr"), "Momo prend la place.");
   assert.equal(stepsIn(elder(T0), "Tamago", "fr"), "Tamago prend la place.");
-});
-
-test("line names the Tamago, its species and stage, marks the active one, and shows an egg by its stage alone", () => {
-  const momo = elder(T0, { species: "owl", name: { value: "Momo", at: 1 } });
-  assert.equal(line(momo, "Tamago", T0, "en"), "Momo · owl · elder · active");
-  assert.equal(line(momo, "Tamago", T0 - 1, "en"), "Momo · owl · elder");
-  assert.equal(line(egg(T0), "Tamago", T0 - 1, "en"), "Tamago · egg");
-  assert.equal(line(egg(T0), "Tamago", T0, "en"), "Tamago · egg · active");
-});
-
-test("line names the Tamago, its species and stage, marks the active one, in French", () => {
-  const momo = elder(T0, { species: "owl", name: { value: "Momo", at: 1 } });
-  const pixel = elder(T0, { species: "cat", name: { value: "Pixel", at: 1 } });
-  assert.equal(line(momo, "Tamago", T0, "fr"), "Momo · chouette · ancienne · active");
-  assert.equal(line(momo, "Tamago", T0 - 1, "fr"), "Momo · chouette · ancienne");
-  assert.equal(line(pixel, "Tamago", T0, "fr"), "Pixel · chat · ancien · actif");
-  assert.equal(line(egg(T0), "Tamago", T0 - 1, "fr"), "Tamago · œuf");
-  assert.equal(line(egg(T0), "Tamago", T0, "fr"), "Tamago · œuf · actif");
 });

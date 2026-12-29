@@ -9,18 +9,20 @@ import { TUI_THEME } from "../../view/__tests__/theme.ts";
 import { createActions } from "../actions.ts";
 import { createDialogs } from "../dialogs.tsx";
 import { createMirror } from "../mirror.ts";
+import { mount } from "../../view/__tests__/render.tsx";
+import type { Store } from "../../adapter/store.ts";
 import { fakeApi, fakePrefs } from "./fakes.tsx";
 
 const grown: Career = { ...freshCareer(1_700_000_000_000), sessions: 10_000 };
 
-function harness(career: Career = grown) {
+function harness(career: Career = grown, store: Partial<Store> = {}) {
   const { api, toasts, shown, select } = fakeApi();
   const mirror = createMirror(freshWindow(career), "Tamago", () => {});
-  const actions = createActions({ api, store: {} as never, mirror, warnCorrupt: () => {}, guard: (fn) => fn, now: () => 42, savePrefs: fakePrefs().save });
+  const actions = createActions({ api, store: store as Store, mirror, warnCorrupt: () => {}, guard: (fn) => fn, now: () => 42, savePrefs: fakePrefs().save });
   const dialogs = createDialogs({
     api,
     theme: TUI_THEME,
-    store: {} as never,
+    store: store as Store,
     mirror,
     actions,
     clock: () => 0,
@@ -86,4 +88,32 @@ test("a Pick landing from another window closes the dialog and says so, exactly 
   expect(select()).toBeUndefined();
   expect(mirror.career().picks[milestone]).toEqual({ trait, at: 99 }); // the cleared select chose nothing of ours
   expect(toasts.filter((toast) => toast.message === say(CHOSEN_ELSEWHERE, "en"))).toHaveLength(1);
+});
+
+test("Enter in the Tamagos tab closes the bestiary and brings the resting one to the front; on the active one it only closes", async () => {
+  const resting: Career = { ...freshCareer(1_600_000_000_000), name: { value: "Momo", at: 1 } };
+  const switched: number[] = [];
+  const { dialogs, shown } = harness(grown, {
+    roster: () => ({ roster: { active: grown, resting: [resting] }, corrupt: false }),
+    load: () => ({ career: grown, corrupt: false, present: true }),
+    switch: (id) => {
+      switched.push(id);
+      return { outcome: "written", career: resting };
+    },
+  });
+  const press = async (...keys: ("TAB" | "ARROW_DOWN" | "RETURN")[]) => {
+    dialogs.showBestiary();
+    const node = shown();
+    if (node === undefined) throw new Error("no dialog shown");
+    const { frame, mockInput, renderer } = await mount(node);
+    await frame();
+    for (const key of keys) await mockInput.pressKey(key);
+    renderer.destroy();
+  };
+  await press("TAB", "RETURN");
+  expect(shown()).toBeUndefined();
+  expect(switched).toEqual([]);
+  await press("TAB", "ARROW_DOWN", "RETURN");
+  expect(shown()).toBeUndefined();
+  expect(switched).toEqual([resting.hatchedAt]);
 });

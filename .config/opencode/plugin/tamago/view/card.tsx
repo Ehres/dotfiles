@@ -16,8 +16,7 @@ import { useTheme } from "./theme.tsx";
  * Everything a card shows under its title row, for any Tamago: the idle
  * Portrait (or the heart), Species and Rarity, Stage and XP, age, the
  * Character, the Sheet bars, the XP bar. Everything is read from the Tamago
- * the shell derived from the Career, so the roster view can show a resting
- * Career too, by handing over the Tamago read from it.
+ * the shell derived from the Career.
  */
 export function CardBody(props: { tamago: Tamago; clock: number; heart: boolean; now: number }): JSX.Element {
   const theme = useTheme();

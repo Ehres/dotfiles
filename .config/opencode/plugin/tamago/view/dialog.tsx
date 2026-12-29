@@ -4,7 +4,7 @@ import { ESC_HINT } from "../core/text/dialogs.ts";
 import { useTheme } from "./theme.tsx";
 
 /** The inside of one of our dialogs: OpenCode's Dialog wraps and centers it and handles esc; this draws the title row with the esc hint above `children`. */
-export function DialogFrame(props: { title: string; children: JSX.Element }): JSX.Element {
+export function DialogFrame(props: { title: JSX.Element; children: JSX.Element }): JSX.Element {
   const theme = useTheme();
   return (
     <box paddingLeft={2} paddingRight={2} paddingBottom={1} gap={1}>

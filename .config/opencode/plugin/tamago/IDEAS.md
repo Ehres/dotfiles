@@ -20,7 +20,7 @@ Ce que Tamago fait aujourd'hui, relu le 2026-09-25 :
   session (`adapter/translate.ts`), persistance multi-instances avec lock et
   rename atomique (`adapter/store.ts`, `core/career/career.ts`).
 - Trois surfaces Solid : sidebar (`view/sidebar.tsx`, slot `sidebar_footer`),
-  carte et roster en dialogues (`view/card.tsx`, `view/roster.tsx`), sur les
+  carte et bestiaire en dialogues (`view/card.tsx`, `view/bestiary.tsx`), sur les
   composants partagés `view/sprite.tsx`, `view/portrait.tsx`,
   `view/dialog.tsx` et le thème en contexte (`view/theme.tsx`). Un toast à
   chaque évolution.
@@ -391,6 +391,13 @@ Quatre lots :
      plutôt que de supposer une tête à place fixe dans toutes les Species :
      une tête est déclarée, non plus supposée.
 
+   - 4e **Bestiaire**, **fait le 2026-12-29**. Il remplace la vue du Roster par
+     un dialogue à deux onglets : les vingt Species, en silhouette jusqu'à
+     l'éclosion, avec les Stages déjà atteints ; et « Mes Tamagos », qui garde
+     la liste et le Switch. Tout se déduit du Roster, sans rien stocker
+     (`core/roster/bestiary.ts`). Reste une idée : une récompense à la
+     découverte d'une Species.
+
 Contraintes qui tiennent : aucune Species n'est une punition, pas de lecture
 de contenu, merge commutatif, pas de re-roll, jamais de retrait sur la Career,
 donc jamais de suppression d'une Career du roster.
@@ -422,10 +429,10 @@ Le fixture `DIALOG` est passé de 26 à 33 lignes, la hauteur de la carte la plu
 haute (quatre Traits). Le vrai dialogue `xlarge` fait 116 colonnes et grandit
 avec son contenu, sous une marge d'un quart du terminal. Reste ouvert :
 
-- ~~Le roster sans limite.~~ **Fait le 2026-12-29** : la liste montre quatre
-  lignes et défile avec le curseur, le titre donne la position. Un dialogue
-  `centered` (option de `api.ui.dialog.set`) rendrait encore le quart de marge
-  aux terminaux bas.
+- ~~Le roster sans limite.~~ **Fait le 2026-12-29** : la liste montre seize
+  lignes à côté du sprite et défile avec le curseur, l'onglet donne la position.
+  Le dialogue est `centered` (option de `api.ui.dialog.set`), ce qui rend le
+  quart de marge aux terminaux bas ; la carte ne l'est pas encore.
 - **Des « Zzz » sur le sprite endormi.** Aujourd'hui une créature qui dort a les
   yeux fermés (`sleeping`) et un sprite assombri (`TINT` dans
   `view/sprite.tsx`), rien au-dessus de la tête. Un petit motif de Z en pixels,

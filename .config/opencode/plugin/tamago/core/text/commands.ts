@@ -2,8 +2,8 @@ import type { Language, Phrase } from "../language.ts";
 import { say } from "../language.ts";
 
 export const PALETTE = "Tamago";
-export type CommandId = "mute" | "card" | "pet" | "rename" | "hatch" | "roster" | "choose" | "language";
-export const COMMAND_IDS: readonly CommandId[] = ["mute", "card", "pet", "rename", "hatch", "roster", "choose", "language"];
+export type CommandId = "mute" | "card" | "pet" | "rename" | "hatch" | "bestiary" | "choose" | "language";
+export const COMMAND_IDS: readonly CommandId[] = ["mute", "card", "pet", "rename", "hatch", "bestiary", "choose", "language"];
 
 const TITLES: Record<CommandId, Phrase> = {
   mute: { en: "toggle bubbles", fr: "bulles on-off" },
@@ -11,7 +11,7 @@ const TITLES: Record<CommandId, Phrase> = {
   pet: { en: "pet", fr: "caresser" },
   rename: { en: "rename", fr: "renommer" },
   hatch: { en: "hatch a new egg", fr: "faire éclore un œuf" },
-  roster: { en: "roster", fr: "roster" },
+  bestiary: { en: "bestiary", fr: "bestiaire" },
   choose: { en: "choose a trait", fr: "choisir un trait" },
   language: { en: "language", fr: "langue" },
 };
@@ -30,10 +30,10 @@ function description(id: CommandId, who: string, choices: number, language: Lang
         : `Donner un nouveau nom à ${who}, partagé par toutes les fenêtres`;
     case "hatch":
       return language === "en" ? "Hatch a new egg once every Tamago is elder" : "Faire éclore un œuf quand tous les Tamago sont anciens";
-    case "roster":
+    case "bestiary":
       return language === "en"
-        ? "Every Tamago of this machine; pick one to bring it to the front"
-        : "Tous les Tamago de cette machine ; en choisir un pour le mettre devant";
+        ? "The species met so far, and every Tamago of this machine; pick one to bring it to the front"
+        : "Les espèces déjà rencontrées et tous les Tamago de cette machine ; en choisir un pour le mettre devant";
     case "choose":
       if (language === "en") {
         if (choices === 0) return `Nothing to choose for ${who} yet`;

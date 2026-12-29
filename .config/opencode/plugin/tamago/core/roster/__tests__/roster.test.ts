@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { ROSTER_KEYS, ROSTER_ROWS, blockers, growing, idOf, luck, ordered, rosterAction, scroll, step, switchable, type Roster } from "../roster.ts";
+import { blockers, growing, idOf, luck, ordered, switchable, type Roster } from "../roster.ts";
 import { freshCareer, type Career } from "../../career/career.ts";
 
 const T0 = 1_700_000_000_000;
@@ -49,32 +49,4 @@ test("ordered lists the active Career first, then the resting ones by hatch date
   const roster: Roster = { active: elder(T0), resting: [elder(T0 - 1), elder(T0 - 3), elder(T0 - 2)] };
   assert.deepEqual(ordered(roster).map(idOf), [T0, T0 - 3, T0 - 2, T0 - 1]);
   assert.deepEqual(ordered({ active: elder(T0), resting: [] }).map(idOf), [T0]);
-});
-
-test("rosterAction maps the arrow and vim keys to a move, return to select, and anything else to nothing", () => {
-  assert.equal(rosterAction("up"), "up");
-  assert.equal(rosterAction("k"), "up");
-  assert.equal(rosterAction("down"), "down");
-  assert.equal(rosterAction("j"), "down");
-  assert.equal(rosterAction("return"), "select");
-  assert.equal(rosterAction("escape"), undefined);
-  assert.equal(rosterAction("x"), undefined);
-  assert.deepEqual(Object.keys(ROSTER_KEYS).sort(), ["down", "j", "k", "return", "up"]);
-});
-
-test("step moves the cursor by one and stops at both ends", () => {
-  assert.equal(step(0, "up", 3), 0);
-  assert.equal(step(1, "up", 3), 0);
-  assert.equal(step(1, "down", 3), 2);
-  assert.equal(step(2, "down", 3), 2);
-  assert.equal(step(0, "down", 1), 0);
-  assert.equal(step(0, "up", 1), 0);
-});
-
-test("scroll moves the list only when the cursor leaves it, by as little as it takes", () => {
-  assert.equal(scroll(0, 0), 0);
-  assert.equal(scroll(0, ROSTER_ROWS - 1), 0, "the last line shown does not scroll");
-  assert.equal(scroll(0, ROSTER_ROWS), 1);
-  assert.equal(scroll(1, 1), 1, "going back up inside the list does not scroll");
-  assert.equal(scroll(1, 0), 0);
 });

@@ -20,7 +20,7 @@ export function registerPalette(deps: { api: Context; mirror: Mirror; actions: A
     pet: actions.pet,
     rename: dialogs.askName,
     hatch: dialogs.askHatch,
-    roster: dialogs.showRoster,
+    bestiary: dialogs.showBestiary,
     choose: dialogs.askChoice,
     language: dialogs.askLanguage,
   };

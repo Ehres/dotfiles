@@ -9,7 +9,7 @@ export const CORRUPT: Phrase = {
   fr: "La progression enregistrée était illisible. Elle est mise de côté en career.json.corrupt-* ; on repart d'un œuf.",
 };
 export const BUSY: Phrase = { en: "Another window is writing. Try again.", fr: "Une autre fenêtre écrit. Réessaie." };
-export const GONE: Phrase = { en: "That Tamago is gone from the roster.", fr: "Ce Tamago n'est plus au roster." };
+export const GONE: Phrase = { en: "That Tamago is gone from this machine.", fr: "Ce Tamago n'est plus sur cette machine." };
 
 /** `gender` agrees the Stage word in French; the caller passes the Species' gender, masculine when there is none to read. */
 export function evolved(name: string, stage: StageId, gender: Gender, language: Language): string {

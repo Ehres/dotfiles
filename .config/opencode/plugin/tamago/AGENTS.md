@@ -12,7 +12,7 @@ AGENTS.md. Vocabulary lives in `CONTEXT.md`; use those terms.
   `tui.tsx` only wires them. Views take plain props (the Solid compiler
   makes each a getter, so `props.x` read in JSX is reactive) and return JSX.
 - A dialog of our own reads its keys with `useKeyboard` from `@opentui/solid`;
-  the key → action table lives in `core/roster/` (`ROSTER_KEYS`), tested, so a key
+  the key → action table lives in `core/roster/` (`BESTIARY_KEYS`), tested, so a key
   taken by OpenCode is a one-line change there, never in the view.
 - Moving a Session (`transition`) and counting XP (`count`) are separate pure
   functions; an event may move several Sessions but is counted once.
@@ -86,21 +86,21 @@ AGENTS.md. Vocabulary lives in `CONTEXT.md`; use those terms.
 ## Verify
 
 `pnpm test` runs `node --test` over core, the adapter and `scripts/__tests__`
-(the PNG importer and the eye tool): 516 tests, all passing.
+(the PNG importer and the eye tool): 530 tests, all passing.
 
 `bun test view shell` for the views and the shell (Bun compiles the Solid
 JSX; the frames are snapshots under `__snapshots__/`, and a changed snapshot
-is named in the commit): 44 tests, all passing.
+is named in the commit): 45 tests, all passing.
 
 The `DIALOG` test fixture is 33 rows tall: what the tallest card, four held
 Traits, needs beside a 16-row Sprite. OpenCode's `xlarge` dialog is as tall as
 its content, below a gap of a quarter of the terminal, so a terminal shorter
 than about 45 rows still cuts the card, and the overflow corrupts rather than
 clips: OpenTUI drops rows from the middle (a held Trait's title, the first
-Sheet bar) and keeps the tail. That is why the card and roster tests assert on
-every Trait title and every Sheet bar, not on the last line. The Roster is
-unbounded, so its list shows `ROSTER_ROWS` lines and scrolls: raising that number
-takes rows from the card.
+Sheet bar) and keeps the tail. That is why the card and bestiary tests assert on
+every Sheet bar, not on the last line. The bestiary dialog is `centered`, with no
+gap above it, and needs about 32 rows. The Roster is unbounded, so its list shows
+`TAMAGO_ROWS` lines, the height of the Sprite beside it, and scrolls.
 
 Then `./node_modules/.bin/tsc --noEmit`, and launch OpenCode once for
 anything the snapshots cannot see: colors, the dialog stack, two instances

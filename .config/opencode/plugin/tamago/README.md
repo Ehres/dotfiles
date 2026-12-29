@@ -31,7 +31,7 @@ option on every later start.
 ## How it reacts
 
 The sprite appears alone, centred, in the sidebar footer of a session, and
-beside its name and stage in the card and roster dialogs. Each OpenCode
+beside its name and stage in the card and bestiary dialogs. Each OpenCode
 session has its own mood, tinting and animating the sprite to show it.
 Subagent sessions never drive it: their tools still earn XP, their prompts do
 not count. Activity follows the session:
@@ -122,7 +122,7 @@ whatever the creature is called; its Name only appears in their descriptions:
 | `pet`             | the sprite wears a heart and its temperament's eyes for 2 s                                       |
 | `rename`          | asks for a new name, 16 characters at most; empty keeps the old                                   |
 | `hatch a new egg` | lays a fresh egg once every creature on the machine is `elder`                                    |
-| `roster`          | lists every creature of this machine with its card; Enter on a resting one brings it to the front |
+| `bestiary`        | shows the species met so far, and every creature of this machine; Enter brings one to the front   |
 | `choose a trait`  | keeps one trait from the pending draw, if one is offered                                          |
 | `language`        | picks English or French, each named in its own language; the choice is remembered across launches |
 
@@ -134,7 +134,7 @@ At a milestone, today one per stage from `hatchling` on, the creature offers a
 draw of up to three traits and `choose a trait` keeps one; its description
 says how many choices are waiting, and a small badge pulses in the sprite's
 top-right corner as the same reminder, wherever the sprite appears: the
-sidebar, and the card and roster dialogs.
+sidebar, and the card and bestiary dialogs.
 A trait is never a penalty: each one marks the sprite's top-left corner with
 its own pattern, and either speaks cues the creature already had, so the
 species and the temperament stay quiet there, or opens a cue nothing else can
@@ -189,13 +189,31 @@ A machine can hold several creatures. One is active: it is drawn, it earns
 XP, it talks. The others rest in `roster/`, whole, with their name, species
 and picks. `hatch a new egg` lays a fresh egg and makes it active, but only
 once every creature on the machine is `elder`: a new egg costs a whole career.
-`roster` lists every creature of the machine, the active one first, with the
-highlighted one's card underneath; past four, the list scrolls. Enter on a resting creature brings it back
-to the front, and nothing is earned or lost. A window opened before another
+The second tab of `bestiary` lists every creature of the machine, eggs
+included, the active one first, with what the highlighted one's card says;
+past sixteen, the list scrolls. Enter on a resting creature brings it back to
+the front, and nothing is earned or lost. A window opened before another
 creature came to the front keeps crediting the creature it shows until its
 next flush, then follows the new active one. A window still running an older
 build knows only `career.json`, so its gains go to whichever creature is
 active when it flushes.
+
+## The bestiary
+
+`bestiary` opens on the twenty species. One is discovered when a creature of
+this machine hatches into it, never before: until then it is a silhouette, with
+its name and rarity hidden. A discovered species shows at real size at the
+furthest stage any of its creatures reached, and ←/→ go back through the
+earlier ones. Nothing is stored for it: the collection is read from the
+creatures themselves, so those raised before the bestiary existed count too.
+
+| Key         | What it does                                   |
+| ----------- | ---------------------------------------------- |
+| `tab`       | goes from the species to your Tamagos and back |
+| `↑↓` / `jk` | moves in the list                              |
+| `←→` / `hl` | walks the stages reached                       |
+| `enter`     | brings the highlighted Tamago to the front     |
+| `esc`       | closes                                         |
 
 ## How it grows
 
@@ -323,9 +341,9 @@ core/career/        what it has lived: Career, Delta, merge, hydrate, Stage, cou
 core/moment/        what it is doing now: Session, events, transition, cadence
 core/speech/        what it says: Cues, phrases, Registers, the Voice, Bubbles
 core/choices/       Milestones, Draws and Traits
-core/roster/        every Career of the machine
+core/roster/        every Career of the machine, and the Bestiary read from them
 core/appearance/    how it is drawn: Sprite assembly, frames, anchors, expressions, formatting
-core/text/          every phrase the user reads: card, roster lines, toasts, dialogs, palette commands, Moods
+core/text/          every phrase the user reads: card, bestiary, toasts, dialogs, palette commands, Moods
 core/store/         the pure decisions of the store: lock, retry
 adapter/            the only layer touching OpenCode event shapes and the disk
 view/               Solid components taking plain props, returning JSX

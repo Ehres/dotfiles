@@ -3,15 +3,16 @@ import type { Context } from "@opencode/plugin/tui/context";
 import { createEffect, createRoot, type Accessor } from "solid-js";
 import type { Store } from "../adapter/store.ts";
 import { isLanguage, LANGUAGES, say } from "../core/language.ts";
+import { bestiary } from "../core/roster/bestiary.ts";
 import { blockers, idOf, ordered } from "../core/roster/roster.ts";
 import { tamago, type Tamago } from "../core/tamago.ts";
 import { LANGUAGE_TITLE, RENAME, hatchConfirm } from "../core/text/dialogs.ts";
-import { blocked, line } from "../core/text/roster.ts";
+import { blocked } from "../core/text/roster.ts";
 import { LANGUAGE_NAME } from "../core/text/tables.ts";
 import { CHOOSE, CHOSEN_ELSEWHERE, NOTHING_TO_CHOOSE, TRAIT_TEXT } from "../core/text/traits.ts";
+import { BestiaryView } from "../view/bestiary.tsx";
 import { CardView } from "../view/card.tsx";
 import { LanguageProvider } from "../view/language.tsx";
-import { RosterView } from "../view/roster.tsx";
 import { ThemeProvider, type Theme } from "../view/theme.tsx";
 import type { Actions } from "./actions.ts";
 import type { Guard } from "./guard.ts";
@@ -21,7 +22,7 @@ export type Dialogs = {
   showCard(): void;
   askName(): void;
   askHatch(): void;
-  showRoster(): void;
+  showBestiary(): void;
   askChoice(): void;
   askLanguage(): void;
 };
@@ -74,23 +75,24 @@ export function createDialogs(deps: {
     });
   };
 
-  /** The roster dialog: every Tamago of the machine, the highlighted one's card underneath; Enter on a resting one is a Switch. */
-  const showRoster = () => {
+  /** The bestiary dialog: the Species met on this machine, and its Tamagos in a second tab; Enter on a resting one is a Switch. */
+  const showBestiary = () => {
     const { roster, corrupt } = store.roster();
     if (corrupt) {
       warnCorrupt();
       return;
     }
     const careers = ordered(roster);
+    const entries = bestiary(careers);
     const shown = careers.map((one) => tamago(one));
     const activeId = idOf(roster.active);
-    const lines = careers.map((one) => line(one, defaultName, activeId, mirror.language()));
     api.ui.dialog.show(() => (
       <ThemeProvider theme={theme}>
         <LanguageProvider language={mirror.language()}>
-          <RosterView
+          <BestiaryView
+            entries={entries}
             tamagos={shown}
-            lines={lines}
+            active={careers.indexOf(roster.active)}
             clock={clock()}
             now={started + clock()}
             onSelect={guard((chosen: Tamago) => {
@@ -101,7 +103,8 @@ export function createDialogs(deps: {
         </LanguageProvider>
       </ThemeProvider>
     ));
-    api.ui.dialog.set({ size: "xlarge" });
+    // Centred: a short terminal gets back the quarter of its height OpenCode leaves above a dialog.
+    api.ui.dialog.set({ size: "xlarge", centered: true });
   };
 
   const askHatch = () => {
@@ -176,5 +179,5 @@ export function createDialogs(deps: {
     });
   };
 
-  return { showCard, askName, askHatch, showRoster, askChoice, askLanguage };
+  return { showCard, askName, askHatch, showBestiary, askChoice, askLanguage };
 }

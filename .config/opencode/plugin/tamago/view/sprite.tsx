@@ -4,6 +4,8 @@ import { RGBA } from "@opentui/core";
 import type { JSX } from "@opentui/solid";
 import { Index, createMemo } from "solid-js";
 import { paletteOf } from "../core/creature/catalog.ts";
+import type { SpeciesId } from "../core/creature/species.ts";
+import type { Grown } from "../core/appearance/bodies.ts";
 import { EGG_PALETTE } from "../core/appearance/palette.ts";
 import { frameAt, heartFrame } from "../core/appearance/sprites.ts";
 import type { Cell, Frame, Ink } from "../core/appearance/pixels.ts";
@@ -57,6 +59,40 @@ function hex(color: RGBA): string {
   return `#${[r, g, b].map((v) => v.toString(16).padStart(2, "0")).join("")}`;
 }
 
+/** A Frame as half-blocks, each Ink painted by `of`: the one place cells become spans. */
+function Pixels(props: { frame: Frame; of: (ink: Ink) => RGBA | undefined }): JSX.Element {
+  return (
+    <box flexDirection="column" flexShrink={0}>
+      <Index each={props.frame}>
+        {(row) => (
+          <text>
+            <Index each={row()}>
+              {(cell) => {
+                // Index hands back a signal, not a value: reading it in a plain
+                // statement here would freeze on the first Frame forever. Each of
+                // these must be its own memo so `cell()` is read inside a tracked
+                // scope and the span keeps repainting as the Frame changes.
+                const drawn = createMemo(() => glyphOf(cell()));
+                const style = createMemo(() => {
+                  const shown = drawn();
+                  const of = props.of;
+                  const fg = shown.fg === null ? undefined : of(shown.fg);
+                  const bg = shown.bg === null ? undefined : of(shown.bg);
+                  return {
+                    ...(fg === undefined ? {} : { fg }),
+                    ...(bg === undefined ? {} : { bg }),
+                  };
+                });
+                return <span style={style()}>{drawn().glyph}</span>;
+              }}
+            </Index>
+          </text>
+        )}
+      </Index>
+    </box>
+  );
+}
+
 /**
  * The Sprite of a Tamago for an Activity at a moment of the clock: the heart
  * while petted, else the Frame the Behavior's cadence lands on. Frames are
@@ -98,34 +134,25 @@ export function Sprite(props: {
     return { of: (ink) => (typeof ink === "number" ? shaded[ink] : painted[ink]) };
   });
 
-  return (
-    <box flexDirection="column" flexShrink={0}>
-      <Index each={frame()}>
-        {(row) => (
-          <text>
-            <Index each={row()}>
-              {(cell) => {
-                // Index hands back a signal, not a value: reading it in a plain
-                // statement here would freeze on the first Frame forever. Each of
-                // these must be its own memo so `cell()` is read inside a tracked
-                // scope and the span keeps repainting as the Frame changes.
-                const drawn = createMemo(() => glyphOf(cell()));
-                const style = createMemo(() => {
-                  const shown = drawn();
-                  const of = colours().of;
-                  const fg = shown.fg === null ? undefined : of(shown.fg);
-                  const bg = shown.bg === null ? undefined : of(shown.bg);
-                  return {
-                    ...(fg === undefined ? {} : { fg }),
-                    ...(bg === undefined ? {} : { bg }),
-                  };
-                });
-                return <span style={style()}>{drawn().glyph}</span>;
-              }}
-            </Index>
-          </text>
-        )}
-      </Index>
-    </box>
-  );
+  return <Pixels frame={frame()} of={colours().of} />;
+}
+
+/**
+ * A Species at a Stage with no Tamago behind it, as the Bestiary shows one:
+ * idle at the median cadence, no mark, no badge. As a silhouette every Ink is
+ * the one muted colour, so the shape shows and the drawing does not.
+ */
+export function Specimen(props: { species: SpeciesId; stage: Grown; clock: number; theme: ThemeColors; silhouette: boolean }): JSX.Element {
+  const frame = createMemo((): Frame => frameAt(props.species, props.stage, "idle", frameIndex("idle", props.clock)));
+
+  const colours = createMemo((): { of: (ink: Ink) => RGBA | undefined } => {
+    if (props.silhouette) {
+      const shade = props.theme.textMuted;
+      return { of: () => shade };
+    }
+    const palette = paletteOf(props.species).map((value) => RGBA.fromHex(value));
+    return { of: (ink) => (typeof ink === "number" ? palette[ink] : undefined) };
+  });
+
+  return <Pixels frame={frame()} of={colours().of} />;
 }

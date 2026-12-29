@@ -194,7 +194,7 @@ _Avoid_: string, text, translation
 
 **Language**:
 The Language everything the user reads is said in: the Bubbles, the card,
-the roster, the palette, the toasts, the dialogs. One per machine, chosen
+the bestiary, the palette, the toasts, the dialogs. One per machine, chosen
 from the palette or from `options.language`, never part of a Career. It
 changes how something is said, never what is said or who says it: the same
 occurrence of the same Cue draws the same phrase in both.
@@ -272,8 +272,20 @@ _Avoid_: in progress, unfinished, young (that is a Stage)
 
 **Switch**:
 Bringing a resting Career to the front; the active one goes to rest. Nothing
-is earned or lost. Done from the roster view, which lists the whole Roster.
+is earned or lost. Done from the second tab of the bestiary dialog, which lists
+the whole Roster.
 _Avoid_: load, select, swap
+
+**Bestiary**:
+Every Species of the catalog, each with the furthest Stage a Career of the
+Roster took it to. Computed from the Roster, never stored.
+_Avoid_: collection, pokédex, gallery
+
+**Discovered**:
+A Species at least one Career of the Roster hatched into. An egg discovers
+nothing; an undiscovered Species shows as a silhouette, its label and Rarity
+hidden.
+_Avoid_: unlocked, owned, seen
 
 ### Choices
 

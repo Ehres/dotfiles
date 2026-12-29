@@ -8,13 +8,11 @@ export const RENAME: { title: Phrase; placeholder: Phrase } = {
 export function hatchConfirm(name: string, language: Language): { title: string; message: string } {
   switch (language) {
     case "en":
-      return { title: "Hatch a new egg?", message: `${name} rests in the roster; switch back anytime.` };
+      return { title: "Hatch a new egg?", message: `${name} rests in the bestiary; switch back anytime.` };
     case "fr":
-      return { title: "Faire éclore un œuf ?", message: `${name} passe au roster ; on peut y revenir quand on veut.` };
+      return { title: "Faire éclore un œuf ?", message: `${name} passe au bestiaire ; on peut y revenir quand on veut.` };
   }
 }
-
-export const ROSTER_TITLE: Phrase = { en: "Tamago: roster", fr: "Tamago : roster" };
 
 export const LANGUAGE_TITLE: Phrase = { en: "Language", fr: "Langue" };
 
